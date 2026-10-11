@@ -1,0 +1,96 @@
+---
+canvas:
+  type: new_quiz
+  title: "Exempel: övningsquiz från en föreläsning"
+  published: false
+  hide_in_gradebook: true
+  omit_from_final_grade: true
+  allowed_attempts: -1
+  score_to_keep: highest
+  shuffle_answers: true
+  time_limit: 3600
+  result_view:
+    restricted: true
+    show_questions: true
+    show_student_responses: true
+    show_correctness: true
+    show_correct_answers: false
+    show_feedback: true
+  instructions: |
+    <p>Det här övningsquizzet täcker materialet från följande inspelade föreläsning:</p>
+    <ul>
+      <li><strong>2026-09-08</strong> — Första termiska studien på en kylfläns</li>
+    </ul>
+    <p>Du har obegränsat antal försök. Två svarsalternativ kan ofta verka rimliga, så läs noga.
+    Svarar du fel får du veta var i föreläsningen du kan repetera.</p>
+---
+
+:::: {.question name="Fråga 1" points_possible="0"}
+
+Du simulerar en kylfläns med raka flänsar som kyls av luft. Konvektion är pålagd på bottenplattan och på flänsarnas ytterkanter, men **inte** på flänsarnas stora sidoytor. Hur påverkar det den beräknade temperaturen?
+
+- [x] Den blir för hög. Sidoytorna räknas som perfekt isolerade, så värmen kan bara lämna modellen genom en liten del av den verkliga ytan.
+- [ ] Den påverkas inte. Ytor utan randvillkor får automatiskt omgivningens temperatur, så sidoytorna kyls lika bra som om de hade konvektion.
+  - Repetera: föreläsningen 2026-09-08 (kylflänsen), avsnittet ”Randvillkor och laster”.
+- [ ] Den blir för låg. Ytor utan randvillkor får ett standardvärde för fri konvektion, som är högre än det värde du angav för de andra ytorna.
+  - Repetera: föreläsningen 2026-09-08 (kylflänsen), avsnittet ”Randvillkor och laster”.
+- [ ] Den påverkas bara i en transient studie. I en stationär studie fördelar sig värmen ändå jämnt över alla ytor till slut.
+  - Repetera: föreläsningen 2026-09-08 (kylflänsen), avsnittet ”Randvillkor och laster”.
+
+::::
+
+:::: {.question name="Fråga 2" points_possible="0"}
+
+En komponent sitter fastskruvad på en kylfläns med ett tunt lager värmeledande pasta emellan. I modellen är fogen mellan komponent och kylfläns perfekt sammanfogad (*Bonded*). Hur påverkar det komponentens beräknade temperatur?
+
+- [x] Den blir för låg, eftersom fogens kontaktresistans försummas och värmen passerar fogen utan temperaturfall.
+- [ ] Den blir för hög, eftersom en sammanfogad fog räknas som ett extra materialskikt som värmen måste ledas igenom.
+  - Repetera: föreläsningen 2026-09-08 (kylflänsen), avsnittet ”Kontakt mellan komponent och fläns”.
+- [ ] Den påverkas inte, eftersom kontaktresistansen bara ändrar hur värmen fördelar sig i flänsen, inte hur mycket värme som förs bort.
+  - Repetera: föreläsningen 2026-09-08 (kylflänsen), avsnittet ”Kontakt mellan komponent och fläns”.
+- [ ] Den blir rätt i en stationär studie men för låg i en transient, eftersom kontaktresistansen bara spelar roll medan fogen värms upp.
+  - Repetera: föreläsningen 2026-09-08 (kylflänsen), avsnittet ”Kontakt mellan komponent och fläns”.
+
+::::
+
+:::: {.question name="Fråga 3" points_possible="0"}
+
+Du förfinar meshen i tre steg. Maxtemperaturen blir 47,2, 47,5 och 47,6 °C, men den största värmeflödestätheten ändras märkbart för varje förfining. Vad är den troligaste förklaringen?
+
+- [x] Temperaturen är det programmet löser ut i noderna. Värmeflödestätheten beräknas ur temperaturgradienten, och den derivatan fångas sämre av grova element.
+- [ ] Värmeflödet beräknas ur värmeövergångstalet, som programmet anpassar efter elementstorleken. Därför ändras det medan temperaturen ligger still.
+  - Repetera: föreläsningen 2026-09-08 (kylflänsen), avsnittet ”Mesh och konvergens”.
+- [ ] Temperaturen har inte heller konvergerat. Så länge någon resultatstorhet ändras är hela lösningen osäker, och meshen måste förfinas överallt.
+  - Repetera: föreläsningen 2026-09-08 (kylflänsen), avsnittet ”Mesh och konvergens”.
+- [ ] En finare mesh ger fler elementytor som värmen kan lämna modellen genom, så värmeflödet ökar med antalet element.
+  - Repetera: föreläsningen 2026-09-08 (kylflänsen), avsnittet ”Mesh och konvergens”.
+
+::::
+
+:::: {.question name="Fråga 4" points_possible="0"}
+
+En överslagsräkning med $R = \frac{1}{hA}$ ger 45 °C i kylflänsens bottenplatta. Den konvergerade simuleringen ger 47,6 °C. Vilken slutsats är rimligast?
+
+- [x] Resultaten stöder varandra. Överslaget räknar med att hela flänsytan är lika varm som bottenplattan, så det bör hamna något lägre.
+- [ ] Simuleringen är fel med 2,6 K. Meshen behöver förfinas tills resultatet blir 45 °C, eftersom överslaget är exakt för en så enkel geometri.
+  - Repetera: föreläsningen 2026-09-08 (kylflänsen), avsnitten ”Överslagsräkning” och ”Granska resultatet”.
+- [ ] Överslaget är fel eftersom strålningen saknas. Med strålning hade överslaget gett en högre temperatur än simuleringen.
+  - Repetera: föreläsningen 2026-09-08 (kylflänsen), avsnitten ”Överslagsräkning” och ”Granska resultatet”.
+- [ ] Skillnaden tyder på en enhetsmiss i värmeövergångstalet, eftersom ett sådant fel brukar ge några procents avvikelse.
+  - Repetera: föreläsningen 2026-09-08 (kylflänsen), avsnitten ”Överslagsräkning” och ”Granska resultatet”.
+
+::::
+
+:::: {.question name="Fråga 5" points_possible="0"}
+
+En komponent på 10 W sitter på en kylfläns i aluminium. Du byter till en kylfläns med samma yta mot luften men dubbelt så stor massa. Hur påverkas komponentens temperatur?
+
+- [x] Sluttemperaturen blir i stort sett densamma, men det tar ungefär dubbelt så lång tid att nå den.
+- [ ] Sluttemperaturen blir lägre, eftersom den tyngre flänsen lagrar mer värme och därför håller komponenten svalare även efter lång drift.
+  - Repetera: föreläsningen 2026-09-08 (kylflänsen), avsnittet ”Transient uppvärmning”.
+- [ ] Sluttemperaturen nås snabbare, eftersom mer material leder bort värmen från komponenten snabbare.
+  - Repetera: föreläsningen 2026-09-08 (kylflänsen), avsnittet ”Transient uppvärmning”.
+- [ ] Både sluttemperaturen och tiden dit halveras, eftersom dubbla massan fördelar samma effekt på dubbelt så mycket material.
+  - Repetera: föreläsningen 2026-09-08 (kylflänsen), avsnittet ”Transient uppvärmning”.
+
+::::

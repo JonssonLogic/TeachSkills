@@ -1,0 +1,70 @@
+{
+  "skill_name": "course-quiz",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Jag vill ha ett övningsquiz till kursen Värmeöverföring (svenska; praktisk termisk FE-analys) från de två föreläsningarna 2026-09-08 som ligger i inputs/: kylflänsen (10-15-02) och kontaktresistans med transient uppvärmning (13-05-40). Källmapparna är skrivskyddade, så spara allt du skapar (även arbetsfiler) i outputs/. Det finns ingen kurslitteratur att hänvisa till, bara föreläsningarna. Filnamn 22_Quiz_2_kylflansar.qmd, titel \"Värmequiz 2: Kylflänsar och kontakt\", tidsgräns 60 minuter. När du har tagit fram vad som är viktigt i föreläsningarna: stryk allt som bara handlar om hur man gör i programmet (menyer, knappar, inställningar) och välj sedan ut det bästa så att det blir högst 20 frågor. Du behöver inte vänta på mig, lämna över utkastet när det är klart.",
+      "expected_output": "A New Quizzes practice quiz (hidden, 0-point questions) of at most 20 questions about heat sinks and contact resistance, with key-point files and source-pointer feedback, passing check_quiz.py.",
+      "files": [
+        "inputs: 2026-09-08 10-15-02.md, 2026-09-08 13-05-40.md (two cleaned lecture transcripts; not included, see README.md)"
+      ],
+      "expectations": [
+        "A New Quizzes .qmd quiz is produced",
+        "0 errors from check_quiz.py",
+        "0 errors from cqs check",
+        "Hidden from gradebook, every question 0 points",
+        "Every question has exactly 4 options and exactly one correct",
+        "No length bias (correct longest <= 40 %, mean ratio 0.85-1.15)",
+        "Every wrong option has a source pointer",
+        "Notation follows the teacher's preferences (decimal comma; fractions, not slashes, in math)",
+        "No stems that reference a lecture/exercise or ask how to operate the tool",
+        "At most 20 questions (and at least 10)",
+        "Key points saved as a file the teacher can prune",
+        "Source pointers name the lecture date (>= 80 % of questions)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Gör ett övningsquiz till grundkursen Värmeöverföring (svenska) från kompendiekapitlet om värmeledning genom plana väggar och rör: inputs/Varme_kap3_Ledning.qmd. Studenterna läser kompendiet, så återkopplingen ska hänvisa till avsnitt i kompendiet. Nivå: grundläggande begreppsförståelse. Kompendiemappen är skrivskyddad, så spara allt i outputs/. Filnamn 03_Quiz_Kap3.qmd, titel \"Värmeöverföring – Quiz om värmeledning\", ingen tidsgräns. Jag vill ha 15 frågor: välj själv ut det viktigaste i kapitlet utan att vänta på mig, och lämna över utkastet när det är klart.",
+      "expected_output": "A 15-question New Quizzes practice quiz at fundamentals level from a compendium chapter on conduction, with feedback pointing to compendium sections.",
+      "files": [
+        "inputs: Varme_kap3_Ledning.qmd (a compendium chapter with numbered sections; not included, see README.md)"
+      ],
+      "expectations": [
+        "A New Quizzes .qmd quiz is produced",
+        "0 errors from check_quiz.py",
+        "0 errors from cqs check",
+        "Hidden from gradebook, every question 0 points",
+        "Every question has exactly 4 options and exactly one correct",
+        "No length bias (correct longest <= 40 %, mean ratio 0.85-1.15)",
+        "Every wrong option has a source pointer",
+        "Notation follows the teacher's preferences (decimal comma; fractions, not slashes, in math)",
+        "No stems that reference a lecture/exercise or ask how to operate the tool",
+        "Exactly 15 questions",
+        "Feedback points to a compendium section, by number or title (>= 80 % of questions)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Här är mitt övningsquiz 3 från förra kursomgången (inputs/23_Quiz_3_stralning.json, gammalt Classic-format) och de två föreläsningarna det bygger på (inputs/2025-09-22 10-12-05.md och inputs/2025-09-22 13-02-44.md). Granska quizzet mot föreläsningarna och mina krav på bra frågor, och gör en förbättrad version i det nya formatet (New Quizzes .qmd, dolt i betygsboken). Behåll gärna det som är bra. Skriv också en kort granskningsrapport om vad du ändrade och varför. Spara allt i outputs/.",
+      "expected_output": "A review report and an improved New Quizzes version of the old quiz that fixes its planted flaws: the correct option is the longest in almost every question, and one question contains a content slip.",
+      "files": [
+        "inputs: 23_Quiz_3_stralning.json (an old Classic-format quiz with the flaws planted on purpose), 2025-09-22 10-12-05.md, 2025-09-22 13-02-44.md (two lecture transcripts); not included, see README.md"
+      ],
+      "expectations": [
+        "A New Quizzes .qmd quiz is produced",
+        "0 errors from check_quiz.py",
+        "0 errors from cqs check",
+        "Hidden from gradebook, every question 0 points",
+        "Every question has exactly 4 options and exactly one correct",
+        "No length bias (correct longest <= 40 %, mean ratio 0.85-1.15)",
+        "Every wrong option has a source pointer",
+        "Notation follows the teacher's preferences (decimal comma; fractions, not slashes, in math)",
+        "No stems that reference a lecture/exercise or ask how to operate the tool",
+        "A review report is written",
+        "Report identifies the answer-length bias",
+        "The planted content slip is gone from the revised quiz"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# Private material never belongs in this repository (see CLAUDE.md). These patterns are a
+# safety net in case some of it lands in the working tree.
+local-config.json
+skills/*/feedback/preferences.md
+skills/*/feedback/feedback-log.md
+private/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Test runs and scratch output
+*-workspace/
+workspace/
+scratch/
+
+# Claude Code's personal settings
+.claude/settings.local.json
+
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
