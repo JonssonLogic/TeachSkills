@@ -4,6 +4,18 @@ Changes to the repository as a whole: structure, installers, shared code and doc
 keeps its own changelog in its folder, e.g.
 [skills/course-quiz/CHANGELOG.md](skills/course-quiz/CHANGELOG.md).
 
+## 2026-11-02
+
+- New skill: lecture-videos 0.1.0 (recordings → unlisted YouTube videos in the course playlist →
+  links on the module's Canvas page).
+- `docs/toolkit-design.md`: uploading and linking recorded lectures is a skill here, not its own
+  repository or a CQS feature (an exception to the rule for tools with credentials, with the
+  reason); the roadmap item in the README is done.
+- `shared/README.md`: the review pages' shell is the first candidate for shared code, now that
+  two skills have such a page.
+- `.gitignore`: OAuth client files, sign-in tokens, course files and review pages, as a safety
+  net.
+
 ## 2026-10-11
 
 - The repository was set up from the toolkit's first working copy (then called

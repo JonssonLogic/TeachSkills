@@ -4,6 +4,11 @@ local-config.json
 skills/*/feedback/preferences.md
 skills/*/feedback/feedback-log.md
 private/
+client_secret*.json
+*-token.json
+lecture-videos.json
+!skills/*/examples/lecture-videos.json
+lecture-videos-review.html
 
 # Python
 __pycache__/

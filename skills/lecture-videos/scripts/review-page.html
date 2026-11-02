@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<!-- Written by videos.py review-page (the lecture-videos skill). The look follows
+     course-quiz's review pages; the text that "Kopiera min granskning" copies is read by
+     videos.py apply (reference/review.md). -->
+<style>
+:root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1b; --muted:#6b6b66; --line:#dddcd6;
+  --green:#1f7a4d; --green-bg:#e3f3ea; --blue:#3b5b8c; --blue-bg:#e6ecf6;
+  --red:#a33a2b; --red-bg:#f8e5e2; --flag:#8a5200; --flag-bg:#fff1d6; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161615; --card:#1f1f1d; --ink:#ecebe6;
+  --muted:#a3a29b; --line:#383733; --green:#5fcf98; --green-bg:#173226; --blue:#8fb0e3;
+  --blue-bg:#1b2639; --red:#ef8f80; --red-bg:#3a1f1b; --flag:#f2b75b; --flag-bg:#33270f; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.intro { max-width:1000px; margin:0 auto; padding:22px 16px 10px; }
+h1 { font-size:21px; margin:0 0 14px; }
+h2 { font-size:17px; margin:26px 0 6px; }
+.legend { display:grid; grid-template-columns:max-content 1fr; gap:9px 14px; align-items:center;
+  background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px;
+  max-width:680px; }
+.chip { display:inline-block; text-align:center; min-width:80px; padding:2px 10px;
+  border-radius:6px; font-weight:600; border:1px solid var(--line); }
+.chip.green { background:var(--green-bg); color:var(--green); border-color:var(--green); }
+.chip.blue { background:var(--blue-bg); color:var(--blue); border-color:var(--blue); }
+.chip.red { background:var(--red-bg); color:var(--red); border-color:var(--red); }
+.notes { margin:14px 0 4px; padding-left:20px; color:var(--muted); max-width:80ch; }
+.notes li { margin:4px 0; }
+.notes b { color:var(--ink); }
+.toolbar { position:sticky; top:0; z-index:5; background:var(--bg);
+  border-bottom:1px solid var(--line); box-shadow:0 2px 8px rgba(0,0,0,.08); padding:10px 16px; }
+.bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; max-width:1000px; margin:0 auto; }
+.count { font-weight:600; padding:4px 10px; border-radius:999px; white-space:nowrap; }
+.count.green { background:var(--green-bg); color:var(--green); }
+.count.blue { background:var(--blue-bg); color:var(--blue); }
+.count.red { background:var(--red-bg); color:var(--red); }
+input, textarea, button { font:inherit; color:var(--ink); }
+input, textarea { background:var(--bg); border:1px solid var(--line); border-radius:8px;
+  padding:6px 9px; width:100%; }
+input:focus, textarea:focus { outline:2px solid var(--blue); outline-offset:-1px; }
+textarea { resize:vertical; line-height:1.45; }
+.btn { border:1px solid var(--line); background:var(--card); border-radius:8px; padding:5px 12px; cursor:pointer; }
+.btn.primary { background:var(--green); border-color:var(--green); color:var(--bg); font-weight:600; }
+main { padding:8px 16px 8px; max-width:1000px; margin:0 auto; }
+.card { background:var(--card); border:1px solid var(--line); border-left:6px solid var(--line);
+  border-radius:10px; padding:12px 14px 14px; margin:14px 0; }
+.card.green { border-left-color:var(--green); }
+.card.blue { border-left-color:var(--blue); }
+.card.red { border-left-color:var(--red); }
+.card.red .field { opacity:.55; }
+.head { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; justify-content:space-between; }
+.who { font-weight:700; }
+.tag { display:inline-block; font-size:12px; padding:0 8px; border-radius:999px;
+  border:1px solid var(--line); color:var(--muted); margin-left:8px; }
+.edited { display:inline-block; font-size:12px; padding:0 8px; border-radius:999px;
+  background:var(--flag-bg); color:var(--flag); margin-left:8px; }
+.meta { color:var(--muted); font-size:13px; margin-top:2px; }
+.choice { display:flex; flex-wrap:wrap; gap:6px; }
+.choice button { border:1px solid var(--line); background:transparent; color:var(--muted);
+  border-radius:6px; padding:2px 12px; cursor:pointer; min-width:84px; }
+.choice button.on.green { background:var(--green-bg); color:var(--green); border-color:var(--green); font-weight:600; }
+.choice button.on.blue { background:var(--blue-bg); color:var(--blue); border-color:var(--blue); font-weight:600; }
+.choice button.on.red { background:var(--red-bg); color:var(--red); border-color:var(--red); font-weight:600; }
+.field { display:grid; grid-template-columns:110px 1fr; gap:4px 12px; margin-top:12px; align-items:start; }
+.field > .label { color:var(--muted); font-size:13px; padding-top:7px; }
+input.title { font-weight:600; }
+textarea.desc { min-height:9em; overflow:hidden; }
+.hint { color:var(--muted); font-size:12px; margin-top:3px; }
+.hint.over { color:var(--red); font-weight:600; }
+.plain { padding-top:6px; overflow-wrap:anywhere; }
+.links { padding-top:6px; }
+.links a { color:var(--blue); margin-right:16px; }
+.general { max-width:1000px; margin:0 auto; padding:0 16px 56px; }
+dialog { max-width:760px; width:92vw; border:1px solid var(--line); border-radius:12px;
+  background:var(--card); color:var(--ink); }
+dialog textarea { width:100%; font:13px/1.4 ui-monospace, Consolas, monospace; }
+@media (max-width:640px) { .field { grid-template-columns:1fr; } .field > .label { padding-top:0; } }
+</style>
+</head>
+<body>
+<section class="intro">
+  <h1 id="title"></h1>
+  <div class="legend">
+    <span class="chip green">Godkänn</span><span>Laddas upp, med det du har skrivit i rutorna.</span>
+    <span class="chip blue">Ändra</span><span>Claude ändrar enligt din kommentar och visar videon igen.</span>
+    <span class="chip red">Inte nu</span><span>Laddas inte upp.</span>
+  </div>
+  <ul class="notes">
+    <li>Allt är förvalt som <b>Godkänn</b>. Du kan skriva om titel, beskrivning och bilder direkt i rutorna.</li>
+    <li>Skriver du en kommentar byts valet till <b>Ändra</b>. Är kommentaren bara beröm, byt tillbaka till Godkänn.</li>
+    <li>Ingenting laddas upp förrän Claude har fått din granskning.</li>
+    <li>När du är klar: klicka <b>Kopiera min granskning</b> och klistra in texten i chatten med Claude.</li>
+  </ul>
+</section>
+<div class="toolbar">
+  <div class="bar">
+    <span id="counts" class="bar"></span>
+    <button class="btn" id="b-reset" type="button">Återställ</button>
+    <button class="btn primary" id="b-copy" type="button">Kopiera min granskning</button>
+  </div>
+</div>
+<main id="list"></main>
+<section class="general">
+  <h2>Övriga kommentarer</h2>
+  <textarea id="general" rows="3" placeholder="Om arbetssättet, sidan eller skillen. Loggas som återkoppling."></textarea>
+</section>
+<dialog id="dlg">
+  <p id="dlg-msg"></p>
+  <textarea id="dlg-text" rows="14" readonly></textarea>
+  <p><button class="btn" id="dlg-close" type="button">Stäng</button></p>
+</dialog>
+<script>
+const DATA = __DATA__;
+const CHOICES = [["approve", "Godkänn", "green"], ["change", "Ändra", "blue"], ["skip", "Inte nu", "red"]];
+const LABEL = Object.fromEntries(CHOICES.map(c => [c[0], c[1]]));
+const COLOR = Object.fromEntries(CHOICES.map(c => [c[0], c[2]]));
+const KEY = "lv-review:" + DATA.key;
+const $ = id => document.getElementById(id);
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text != null) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function original(v) {
+  return {choice: "approve", title: v.title, description: v.description,
+          slides: v.slides.join("; "), comment: "", switched: false};
+}
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+const state = {};
+DATA.videos.forEach(v => {
+  const s = saved.videos && saved.videos[v.stem];
+  state[v.stem] = s && LABEL[s.choice] ? Object.assign(original(v), s) : original(v);
+});
+let general = typeof saved.general === "string" ? saved.general : "";
+function save() { try { localStorage.setItem(KEY, JSON.stringify({videos: state, general})); } catch (e) {} }
+const bytes = t => new TextEncoder().encode(t).length;
+const chars = t => Array.from(t).length;
+function grow(t) { t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
+function edited(v, s) {
+  return s.title !== v.title || s.description !== v.description || s.slides !== v.slides.join("; ");
+}
+
+$("title").textContent = DATA.title;
+CHOICES.forEach(c => { const s = el("span", "", "count " + c[2]); s.id = "c-" + c[0]; $("counts").append(s); });
+function counts() {
+  const n = {};
+  CHOICES.forEach(c => n[c[0]] = 0);
+  DATA.videos.forEach(v => n[state[v.stem].choice]++);
+  CHOICES.forEach(c => { $("c-" + c[0]).textContent = c[1] + ": " + n[c[0]]; });
+}
+function setChoice(v, k, card) {
+  state[v.stem].choice = k; save();
+  card.className = "card " + COLOR[k];
+  card.querySelectorAll(".choice button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+  counts();
+}
+function field(label, ...content) {
+  const f = el("div", null, "field");
+  const box = el("div");
+  content.forEach(c => { if (c) box.append(c); });
+  f.append(el("div", label, "label"), box);
+  return f;
+}
+function links(pairs) {
+  const d = el("div", null, "links");
+  pairs.forEach(([text, href]) => {
+    const a = el("a", text); a.href = href; a.target = "_blank"; a.rel = "noopener"; d.append(a);
+  });
+  return d;
+}
+function card(v) {
+  const s = state[v.stem];
+  const c = el("article", null, "card " + COLOR[s.choice]);
+  c.dataset.stem = v.stem;
+  const who = el("div");
+  who.append(el("span", v.stem, "who"));
+  if (v.kind) who.append(el("span", v.kind, "tag"));
+  const badge = el("span", "ändrad", "edited");
+  badge.hidden = !edited(v, s);
+  who.append(badge);
+  const ch = el("div", null, "choice");
+  CHOICES.forEach(([k, label, color]) => {
+    const b = el("button", label, color + (s.choice === k ? " on" : ""));
+    b.type = "button"; b.dataset.k = k;
+    b.onclick = () => setChoice(v, k, c);
+    ch.append(b);
+  });
+  const head = el("div", null, "head");
+  head.append(who, ch);
+  c.append(head);
+  if (v.when) c.append(el("div", v.when, "meta"));
+  const changed = () => { badge.hidden = !edited(v, s); save(); };
+
+  const t = el("input", null, "title");
+  t.type = "text"; t.value = s.title;
+  const th = el("div", null, "hint");
+  const tCount = () => { const n = chars(t.value); th.textContent = n + " / 100 tecken"; th.classList.toggle("over", n > 100); };
+  t.oninput = () => { s.title = t.value; tCount(); changed(); };
+  tCount();
+  c.append(field("Titel", t, th));
+
+  const d = el("textarea", null, "desc");
+  d.value = s.description;
+  const dh = el("div", null, "hint");
+  const dCount = () => { const n = bytes(d.value); dh.textContent = n + " / 5000 byte"; dh.classList.toggle("over", n > 5000); };
+  d.oninput = () => { s.description = d.value; dCount(); grow(d); changed(); };
+  dCount();
+  c.append(field("Beskrivning", d, dh));
+
+  const sl = el("input", null, "slides");
+  sl.type = "text"; sl.value = s.slides; sl.placeholder = "Inga bilder";
+  sl.oninput = () => { s.slides = sl.value; changed(); };
+  c.append(field("Bilder", sl, v.slide_links.length
+    ? links(v.slide_links.map(([name, href]) => ["Öppna " + name, href]))
+    : el("div", "Inga bilder till den här videon. Flera filer skiljs med semikolon.", "hint")));
+
+  if (v.page) c.append(field("Canvas", el("div", v.page, "plain"), el("div", "Rad: " + v.row, "hint")));
+  if (v.links.length) c.append(field("Underlag", links(v.links)));
+
+  const k = el("textarea", null, "comment");
+  k.rows = 2; k.value = s.comment;
+  k.placeholder = "Vad ska Claude ändra? Beröm går också bra.";
+  k.oninput = () => {
+    s.comment = k.value;
+    if (k.value.trim() && s.choice === "approve" && !s.switched) { s.switched = true; setChoice(v, "change", c); }
+    save();
+  };
+  c.append(field("Kommentar", k));
+  return c;
+}
+function render() {
+  const list = $("list");
+  list.textContent = "";
+  DATA.videos.forEach(v => list.append(card(v)));
+  list.querySelectorAll("textarea.desc").forEach(grow);
+  $("general").value = general;
+  counts();
+}
+$("general").oninput = () => { general = $("general").value; save(); };
+
+function block(name, text) {
+  const t = text.replace(/\r\n/g, "\n").replace(/\s+$/, "");
+  return t.includes("\n") ? [name + ":", '"""', t, '"""'] : [name + ": " + t.trim()];
+}
+function reviewText() {
+  const lines = ["Granskning av videor: " + DATA.course];
+  DATA.videos.forEach(v => {
+    const s = state[v.stem];
+    lines.push("", "### " + v.stem + " · " + LABEL[s.choice]);
+    if (s.title !== v.title) lines.push("Titel: " + s.title.trim());
+    if (s.description !== v.description) {
+      lines.push("Beskrivning:", '"""', s.description.replace(/\r\n/g, "\n").replace(/\s+$/, ""), '"""');
+    }
+    if (s.slides !== v.slides.join("; ")) lines.push("Bilder: " + s.slides.trim());
+    if (s.comment.trim()) lines.push(...block("Kommentar", s.comment));
+  });
+  if (general.trim()) lines.push("", "### Övrigt", ...block("Kommentar", general));
+  return lines.join("\n");
+}
+function showDialog(msg, text) {
+  $("dlg-msg").textContent = msg; $("dlg-text").value = text;
+  $("dlg").showModal(); $("dlg-text").select();
+}
+$("b-copy").onclick = () => {
+  const text = reviewText();
+  const done = () => showDialog("Kopierat! Klistra in texten i chatten med Claude (Ctrl+V).", text);
+  const manual = () => showDialog("Markera texten nedan, kopiera (Ctrl+C) och klistra in i chatten med Claude.", text);
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, manual);
+  else manual();
+};
+$("dlg-close").onclick = () => $("dlg").close();
+$("b-reset").onclick = () => {
+  if (!confirm("Återställa alla val, ändringar och kommentarer på sidan?")) return;
+  DATA.videos.forEach(v => { state[v.stem] = original(v); });
+  general = ""; save(); render();
+};
+render();
+</script>
+</body>
+</html>

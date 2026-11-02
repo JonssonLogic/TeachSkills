@@ -13,6 +13,7 @@ principles, the toolkit's design docs and shared code.
 | Skill | What it does | Status |
 |---|---|---|
 | [course-quiz](skills/course-quiz/) | Turns lecture transcripts and course compendia into Canvas quizzes: practice quizzes, exams, practice exams and re-exams. The teacher reviews each lecture's key points once and composes every quiz from them; the skill writes the questions, with distractors that are real misconceptions, and validates them. | 1.0.0: tested in trial runs, not yet used for a live course |
+| [lecture-videos](skills/lecture-videos/) | Publishes recorded lectures: suggests each video's title, description and chapters from its transcript, uploads the recordings as unlisted videos into the course's YouTube playlist, and adds the video and slide links to the module's Canvas page. | 0.1.0: tested offline, not yet run against a real channel |
 | [assignment-writer](skills/assignment-writer/) | Project descriptions and other assignments. | planned |
 | [course-development](skills/course-development/) | The teacher's improvement ideas together with the students' course evaluation, turned into concrete changes for the next run. | planned |
 | [compendium-companion](skills/compendium-companion/) | Writing and developing the teacher's own course compendia. | planned |
@@ -149,12 +150,9 @@ Ideas for further skills and tools, open-ended:
 1. **Assignment writing**: how to write good project descriptions and other assignments.
 2. **Course development**: the teacher's own improvement ideas together with the students'
    course evaluation, turned into concrete changes for the next run.
-3. **Recorded lectures on the video platform**: automate uploading recordings and linking them
-   from Canvas, e.g. the per-lecture pages listing recordings, slides and files. (Software: its
-   own repository.)
-4. **Compendium writing companion**: support for writing and developing the teacher's own
+3. **Compendium writing companion**: support for writing and developing the teacher's own
    course compendia.
-5. **Figures for mechanics, strength of materials and FEM**: Python with pre-made building
+4. **Figures for mechanics, strength of materials and FEM**: Python with pre-made building
    blocks and colour schemes, for consistent, good-looking figures. (Software: its own
    repository.) A first customer: course-quiz's figure candidates.
 
@@ -162,8 +160,9 @@ Also possible, not yet discussed: **oral exam support** (a question bank or asse
 and **exam scheduling**.
 
 Natural links between them: the compendium companion produces the chapters that course-quiz
-reads; the figure tool serves both the compendia and the quizzes; the video-platform tool
-produces the recordings that pytranscribe transcribes.
+reads; the figure tool serves both the compendia and the quizzes; lecture-videos (a skill since
+2026-11-02) publishes the recordings that pytranscribe transcribes, with titles and chapters from
+those transcripts.
 
 **Things to fix:** many quiz questions, especially in strength of materials, would be clearer
 with a figure. That waits for the figure tool. Until then, course-quiz marks figure candidates
@@ -187,6 +186,7 @@ TeachSkills/
     │   ├── DESIGN.md            decisions, verification, checks (not installed)
     │   ├── reference/  examples/  scripts/  feedback/
     │   └── evals/               trial requests (not installed)
+    ├── lecture-videos/          the same layout
     ├── assignment-writer/       planned (README only)
     ├── course-development/      planned (README only)
     └── compendium-companion/    planned (README only)

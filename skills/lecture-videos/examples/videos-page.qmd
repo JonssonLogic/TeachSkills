@@ -1,0 +1,18 @@
+---
+title: "Videos från föreläsningar om kylning av elektronik"
+canvas:
+  type: page
+  published: true
+  indent: 1
+---
+
+Här ligger inspelningarna och bilderna från föreläsningar, räkneexempel och genomgångar.
+
+|  |  |  |  |
+| --- | --- | --- | --- |
+|  | Ämne | PPT | Video |
+| **Vecka 37** |  |  |  |
+| Tisdag 8/9: | * Första termiska studien på en kylfläns <br> * Räkneexempel: kontaktresistans i en skruvad fog | * [2. Första termiska studien på en kylfläns.pdf](../files/2_första_termiska_studien_på_en_kylfläns.pdf) | * [Första termiska studien på en kylfläns](https://www.youtube.com/watch?v=EXAMPLE0001) <br> * [Kontaktresistans i en skruvad fog](https://www.youtube.com/watch?v=EXAMPLE0002) |
+| Fredag 11/9: |  |  |  |
+
+: {.striped .hover}

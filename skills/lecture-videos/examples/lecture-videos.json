@@ -1,0 +1,49 @@
+{
+  "schema": "lecture-videos/1",
+  "course": "Värmeöverföring",
+  "language": "sv",
+  "playlist": "PLEXAMPLE0000000000000000000000000",
+  "canvas_dir": "Canvas",
+  "slides_dir": "1. Föreläsningar",
+  "kinds": ["Laboration"],
+  "videos": [
+    {
+      "recording": "D:/Inspelningar/2026-09-08 10-15-02.mkv",
+      "recorded": "2026-09-08T10:15:02",
+      "kind": "Föreläsning",
+      "title": "Värmeöverföring - Föreläsning - Första termiska studien på en kylfläns",
+      "description": "Vi gör den första termiska studien på en kylfläns: hur värmen leds från komponenten genom flänsen ut till luften, vilka randvillkor modellen behöver och hur man avgör om resultatet är rimligt.\n\nInnehåll:\n00:00 Varför komponenten behöver kylas\n06:40 Studietyp och materialdata\n17:25 Randvillkor och laster\n31:10 Kontakt mellan komponent och fläns\n44:05 Mesh och konvergens\n55:30 Granska resultatet\n1:04:50 Överslagsräkning som kontroll\n\nInspelad 2026-09-08.",
+      "page": "Canvas/02_Kylning_av_elektronik/05_videos_från_föreläsningar.qmd",
+      "slides": ["1. Föreläsningar/2. Kylflänsar/2. Första termiska studien på en kylfläns.pdf"],
+      "status": "uploaded",
+      "video_id": "EXAMPLE0001",
+      "url": "https://www.youtube.com/watch?v=EXAMPLE0001",
+      "uploaded": "2026-09-08T16:02:11",
+      "playlist_item": "PLIEXAMPLE0001"
+    },
+    {
+      "recording": "D:/Inspelningar/2026-09-08 13-05-40.mkv",
+      "recorded": "2026-09-08T13:05:40",
+      "kind": "Räkneexempel",
+      "title": "Värmeöverföring - Räkneexempel - Kontaktresistans i en skruvad fog",
+      "description": "Ett räkneexempel där vi beräknar temperaturen i en komponent som är fastskruvad på en kylfläns, med kontaktresistans i fogen: först i stationärt tillstånd, sedan under uppvärmningen.\n\nInnehåll:\n00:00 Problemet och givna data\n05:15 Termiskt motstånd i fogen\n14:40 Stationär temperatur i komponenten\n26:20 Uppvärmning över tid\n38:05 Rimlighetskontroll\n\nInspelad 2026-09-08.",
+      "page": "Canvas/02_Kylning_av_elektronik/05_videos_från_föreläsningar.qmd",
+      "slides": [],
+      "status": "uploaded",
+      "video_id": "EXAMPLE0002",
+      "url": "https://www.youtube.com/watch?v=EXAMPLE0002",
+      "uploaded": "2026-09-08T16:09:47",
+      "playlist_item": "PLIEXAMPLE0002"
+    },
+    {
+      "recording": "D:/Inspelningar/2026-09-11 13-00-12.mkv",
+      "recorded": "2026-09-11T13:00:12",
+      "kind": "Genomgång",
+      "title": "Värmeöverföring - Genomgång - Transient termisk studie steg för steg",
+      "description": "En genomgång av hur en transient termisk studie sätts upp, från starttemperatur och tidssteg till hur man följer temperaturen i en punkt över tid.\n\nInnehåll:\n00:00 Från stationär till transient studie\n04:30 Starttemperatur och tidssteg\n12:10 Effekt som varierar över tid\n21:45 Följa temperaturen i en punkt\n30:20 Vanliga misstag\n\nInspelad 2026-09-11.",
+      "page": "Canvas/02_Kylning_av_elektronik/05_videos_från_föreläsningar.qmd",
+      "slides": [],
+      "status": "planned"
+    }
+  ]
+}

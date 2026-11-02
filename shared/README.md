@@ -1,8 +1,10 @@
 # shared/
 
-Code that several skills use, kept once. Nothing is here yet. The first candidate is the
-review/compose page generator in `skills/course-quiz/scripts/keypoints.py`, once a second skill
-needs pages like it.
+Code that several skills use, kept once. Nothing is here yet. The first candidate is the page
+shell of the review pages (colours, cards, toolbar, the copy button and its dialog): course-quiz
+has it in `skills/course-quiz/scripts/keypoints.py`, and since 2026-11-02 lecture-videos has its
+own copy in `skills/lecture-videos/scripts/review-page.html`. Move it here the next time one of
+the two pages changes.
 
 Installed skills must be self-contained, so the install script copies shared code into each
 skill that asks for it:

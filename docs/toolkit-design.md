@@ -20,26 +20,31 @@ A tool gets its own repository if any of these hold:
 Everything else is a skill folder here. Each software repository ships its own thin skill,
 versioned together with the tool.
 
+One exception, decided 2026-11-02: **lecture-videos** is a skill here although its script talks
+to YouTube with credentials. The API part is one small script that serves only this skill, and
+most of the work is judgment (titles, descriptions, Canvas rows). It moves to its own repository
+if the script grows into software, for example other video platforms or use without Claude.
+
 ```
 GitHub
 ├── CanvasQuartoSync        software (exists)   course ⇄ Canvas, ships its skill
 ├── pytranscribe            software (exists)   recordings → transcripts, ships its skill
 ├── TeachSkills             skills (this repo)  one repo, one install script
 │   ├── skills/course-quiz/              one self-contained folder per skill
+│   ├── skills/lecture-videos/           recordings → YouTube playlist → Canvas page (its script uses the YouTube API)
 │   ├── skills/assignment-writer/        project descriptions and other assignments (planned)
 │   ├── skills/course-development/       the teacher's ideas + course evaluations (planned)
 │   ├── skills/compendium-companion/     writing course compendia (planned)
 │   ├── shared/                          code several skills use
 │   └── docs/  install.ps1  install.sh  CHANGELOG.md   what all skills share
-├── <figure library>        software (later)    Python package: building blocks + colour schemes, plus its skill
-└── <video tool>            software (later)    upload through the platform's API (credentials), plus its skill
+└── <figure library>        software (later)    Python package: building blocks + colour schemes, plus its skill
 ```
 
 | Tool idea | Where | Why |
 |---|---|---|
 | Quizzes, assignments, course development, compendium companion, oral exam | skills here | instructions plus small scripts; they share principles and conventions |
 | Figures for mechanics, strength of materials and FEM | its own repository | a real Python library, useful without Claude, from the compendia and the quizzes |
-| Uploading and linking recorded lectures | its own repository, possibly with a CQS feature | uploading is an API client with credentials; linking recordings in Canvas pages may belong in CQS |
+| Uploading and linking recorded lectures | a skill here: lecture-videos (decided 2026-11-02; first planned as its own repository) | the YouTube client is one small script; the rest is judgment, and linking is editing CQS pages, not a CQS feature |
 | Exam scheduling | a skill here | small, unless it grows into a program |
 
 ## Conventions
@@ -79,7 +84,7 @@ That means:
 - **all examples are invented and generic**, never taken from a real course;
 - no exam questions or fragments of them, and no verbatim quotes from a teacher's feedback;
 - no course names, lecture dates, Canvas ids or domains, and no local paths;
-- no secrets (Canvas tokens) and no student data.
+- no secrets (Canvas tokens, OAuth client files, sign-in tokens) and no student data.
 
 Private material lives in two places:
 - **the teacher's private folder** (default `~/.claude/teachskills/`, or for example a folder in
