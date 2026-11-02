@@ -211,7 +211,7 @@ this skill's folder; call the scripts with their full path. Remuxing and the len
 | `uv run scripts/youtube.py playlist-create --title T` | A new playlist (unlisted by default), recorded in the course file if it has none. |
 | `uv run scripts/youtube.py upload [--only STEM ...] [--dry-run]` | Step 4: upload the approved planned videos and add them to the playlist. |
 | `uv run scripts/youtube.py adopt [--only STEM ...]` | Approved videos already uploaded in YouTube Studio: set their details and playlist. |
-| `uv run scripts/youtube.py update [--only STEM ...]` | Send corrected, approved titles and descriptions of uploaded videos (privacy untouched). |
+| `uv run scripts/youtube.py update --only STEM ...` | Send corrected, approved titles and descriptions of the named uploaded videos; everything else on YouTube stays (privacy, category, tags, edits in YouTube Studio). |
 | `uv run scripts/youtube.py status` | YouTube's processing and privacy status of the uploaded videos. |
 | `uv run scripts/youtube.py selftest` | After the setup: upload, check and delete a 10-second unlisted test clip. |
 

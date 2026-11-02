@@ -9,7 +9,7 @@ used to upload each file to YouTube by hand as unlisted, put it in the course's 
 link it from the module's Canvas page with its slides. The skill does all of that; the teacher
 chooses the recordings and approves the texts.
 
-**Status (2026-11-02):** version 0.1.0. Both scripts are tested offline, `youtube.py`'s upload
+**Status (2026-11-02):** version 0.1.1. Both scripts are tested offline, `youtube.py`'s upload
 logic against a simulated YouTube service, and the review page in a simulated browser (jsdom).
 On the teacher's channel the sign-in and `selftest` work; no lecture has been uploaded yet.
 
@@ -26,6 +26,7 @@ On the teacher's channel the sign-in and `selftest` work; no lecture has been up
 | Course settings: JSON, not TOML | Course-specific settings (e.g. the course's own `kinds`) go in the course file, not in a separate TOML file (the teacher asked, 2026-11-02). One file per course keeps everything about its videos together; the scripts write to it (the playlist id, approvals, uploads), and Python 3.9's standard library can neither read nor write TOML (`tomllib` is 3.11+ and read-only), so TOML would add packages for little gain. CQS's `config.toml` belongs to CQS and is not written to. Course kinds **add to** the teacher's (or the core's) words. |
 | Review | The drafts are shown on an HTML page in the style of course-quiz's review pages (the teacher's wish): Godkänn / Ändra / Inte nu per video, the title, description and slides editable in place, a comment per video and a general one, and "Kopiera min granskning", whose text `videos.py apply` reads. A comment switches the card to Ändra, so a request for a change is never approved by mistake. "Inte nu" gives the status `skipped`, so the recording isn't proposed again. |
 | Approval | The teacher's approval is stored as a fingerprint of what they saw (texts, kind, slides, page, privacy). `upload`, `adopt` and `update` act only on videos whose fingerprint still matches, so a draft can't be uploaded unreviewed, and a change after approval needs a new one. `videos.py approve` records an approval given in the chat. |
+| Corrections | `update` changes only what the skill manages. It reads each named video from YouTube and sends its snippet back with the course file's title and description (and tags, if the course file has its own); the languages go in only where YouTube has none, and privacy and the recording date are never sent. So a category, tags or an audio language the teacher set in YouTube Studio survive a correction. It needs `--only`, so a correction never touches every video in the course. `adopt` still sets everything: it takes over a fresh Studio upload. |
 | Page code | `review-page.html` is this skill's own template, with course-quiz's colours and components copied in. `shared/README.md` names the page shell as the first candidate for shared code; extracting it means changing course-quiz too, so it waits until one of the two pages changes next. |
 | Transcripts | New transcripts go to `transcriptions/` in the course folder (the teacher's wish), a setting in `preferences.md` (`transcripts_dir`). Existing transcripts anywhere in the course folder are found and reused, never made again. |
 | Personal setup | The installer creates the teacher's `preferences.md` and feedback log from the templates; the skill fills in the recordings folder on first use, with the teacher's OK. (An early draft wrote the teacher's preferences directly; the teacher wanted that to be part of installing and using the skill.) |
@@ -68,8 +69,9 @@ On the teacher's channel the sign-in and `selftest` work; no lecture has been up
   which is what the `adopt` fallback relies on.
 - **Updates.** `videos.update` replaces the whole of each part it sends: a snippet field left out
   is cleared. Videos that had no audio language got `en-US` from a snippet update without
-  `defaultAudioLanguage` (2026-11-02), so `video_body` always sends it. A read straight after an
-  update can still return the old values for a few seconds.
+  `defaultAudioLanguage` (2026-11-02), so uploads and `adopt` always send it, and `update` fills it
+  in where YouTube has none. A read straight after an update can still return the old values for
+  a few seconds.
 
 ## Verification (2026-11-02)
 
@@ -83,7 +85,8 @@ On the teacher's channel the sign-in and `selftest` work; no lecture has been up
   retried 503, MKV remuxed and the temporary MP4 deleted, the course file updated, the private
   warning), a second run uploading nothing, a duplicate title stopping the run, an interrupted
   playlist step repaired by the next run without uploading twice, an unapproved draft left for
-  later, `adopt`, `update` (refused until a changed title is approved; no `status` part),
+  later, `adopt`, `update` (refused without `--only` and until a changed title is approved; only
+  the snippet sent),
   `status`, and `--only` not blocked by another draft's error. The remux keeps codecs and length
   (H.264 + AAC from OBS). The Google libraries' sign-in calls were checked against
   google-auth-oauthlib 1.5.0 and google-api-python-client 2.201.0.
@@ -100,6 +103,11 @@ On the teacher's channel the sign-in and `selftest` work; no lecture has been up
   and was deleted, so the 2020 lock does not apply to this unaudited project); the channel's
   playlists and their videos read with the saved sign-in; a snippet update of three existing
   videos (title corrections the teacher asked for).
+- **`update`** against a fake YouTube that keeps each video's snippet (12 checks): refused without
+  `--only` and for an unapproved change, with nothing read or sent; only the snippet part sent;
+  title and description from the course file; category, tags and languages set on YouTube kept;
+  missing languages filled in; the course file's own tags replacing YouTube's; an unchanged video
+  left alone; a deleted video stopping the run before anything is sent.
 - **The `{year}` placeholder** (6 checks with `check` on variants of the example course file):
   titles without the year warn and name it, the recording's year passes, a wrong year warns, an
   unknown placeholder is refused, the core default still passes, and the kind is still checked.
@@ -189,3 +197,6 @@ skills/lecture-videos/
 - 2026-11-02, after the setup: the title pattern can contain `{year}`, the recording's year. The
   teacher compared the skill's titles with their earlier hand-made ones ("kind: topic", no
   course), kept the skill's pattern, and added the year after the course name.
+- 2026-11-02 (0.1.1), after going through the skill's security with the teacher: `update` keeps
+  everything the skill doesn't manage (a correction used to replace the whole snippet, dropping
+  tags set in YouTube Studio) and needs `--only`.

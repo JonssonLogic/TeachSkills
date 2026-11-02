@@ -11,7 +11,7 @@
     python youtube.py playlist-create --title T [--description D] [--privacy P]
     python youtube.py upload [--only STEM ...] [--dry-run] [--force]
     python youtube.py adopt [--only STEM ...]
-    python youtube.py update [--only STEM ...]
+    python youtube.py update --only STEM ...
     python youtube.py status
     python youtube.py selftest [--keep]
 
@@ -30,8 +30,10 @@ upload           every planned video in the course file that the teacher has app
 adopt            approved planned videos that were uploaded another way (YouTube Studio): finds
                  them among the latest uploads by file name or title, sets their title,
                  description and settings, and adds them to the playlist.
-update           sends the approved titles and descriptions of uploaded videos to YouTube again
-                 (after a correction the teacher approved). Leaves their privacy alone.
+update           sends the corrected, approved title and description of the named uploaded videos
+                 (--only, required) to YouTube. It reads each video first and leaves everything
+                 else as it is there: privacy, category, tags, languages, edits made in YouTube
+                 Studio.
 status           YouTube's view of the uploaded videos: processing, privacy, problems.
 selftest         uploads a 10-second test clip as unlisted, checks that YouTube keeps it
                  unlisted, and deletes it (--keep keeps it). Run it once after the setup.
@@ -226,6 +228,28 @@ def video_body(v, course, settings):
     if recorded:
         body["recordingDetails"] = {"recordingDate": recorded.astimezone().isoformat()}
     return body
+
+
+SNIPPET_FIELDS = ("title", "description", "categoryId", "tags", "defaultLanguage",
+                  "defaultAudioLanguage")
+
+
+def corrected_snippet(current, v, course, settings):
+    """The snippet `update` sends: the video's current one on YouTube (videos.update clears every
+    field it is not sent) with the course file's title and description, and its tags if it has
+    any. The course language goes in only where YouTube has none; left out, YouTube fills in
+    en-US."""
+    snippet = {k: current[k] for k in SNIPPET_FIELDS if k in current}
+    snippet["title"] = v["title"]
+    if v.get("description"):
+        snippet["description"] = v["description"]
+    if v.get("tags"):
+        snippet["tags"] = list(v["tags"])
+    language = course.get("language") or "en"
+    for key in ("defaultLanguage", "defaultAudioLanguage"):
+        snippet.setdefault(key, language)
+    snippet.setdefault("categoryId", str(settings["category"]))
+    return snippet
 
 
 def prepare(source):
@@ -510,14 +534,31 @@ def cmd_adopt(args):
 
 
 def cmd_update(args):
+    if not args.only:
+        raise Stop("Name the videos to correct: youtube.py update --only STEM ... (update never "
+                   "changes every video in the course at once).")
     settings, cpath, data, todo = load(args, "uploaded", files=False)
     yt = service(args, settings)
+    ids = [v["video_id"] for v in todo if v.get("video_id")]
+    current = {}
+    for k in range(0, len(ids), 50):
+        response = yt.videos().list(part="snippet", id=",".join(ids[k:k + 50])).execute()
+        current.update((item["id"], item["snippet"]) for item in response.get("items", []))
+    gone = [videos.stem_of(v) for v in todo if v.get("video_id") not in current]
+    if gone:
+        raise Stop(f"Not on the channel (deleted?), so nothing was sent: {', '.join(gone)}")
+    sent = 0
     for v in todo:
-        body = video_body(v, data, settings)
-        del body["status"]  # privacy and the rest stay as they are on YouTube
-        yt.videos().update(part=",".join(body), body={"id": v["video_id"], **body}).execute()
-        say(f"{videos.stem_of(v)}: title and description sent to {v['url']}")
-    say(f"Updated {len(todo)} video(s).")
+        old = current[v["video_id"]]
+        new = corrected_snippet(old, v, data, settings)
+        changed = [k for k in SNIPPET_FIELDS if new.get(k) != old.get(k)]
+        if not changed:
+            say(f"{videos.stem_of(v)}: already up to date on YouTube")
+            continue
+        yt.videos().update(part="snippet", body={"id": v["video_id"], "snippet": new}).execute()
+        say(f"{videos.stem_of(v)}: {', '.join(changed)} sent to {v['url']}")
+        sent += 1
+    say(f"Updated {sent} video(s); everything else on YouTube is as it was.")
 
 
 def cmd_status(args):
@@ -627,7 +668,8 @@ def build_parser():
     p = command("adopt", cmd_adopt, "take over planned videos uploaded in YouTube Studio")
     p.add_argument("--only", nargs="+", metavar="STEM")
     p = command("update", cmd_update, "send corrected titles and descriptions")
-    p.add_argument("--only", nargs="+", metavar="STEM")
+    p.add_argument("--only", nargs="+", metavar="STEM", help="the uploaded recordings to correct "
+                                                             "(required)")
     command("status", cmd_status, "YouTube's view of the uploaded videos")
     p = command("selftest", cmd_selftest, "upload, check and delete a test clip", course=False)
     p.add_argument("--keep", action="store_true", help="keep the test video")

@@ -2,6 +2,14 @@
 
 Releases are tagged `lecture-videos-vX.Y.Z` in the TeachSkills repository.
 
+## 0.1.1 — 2026-11-02
+
+- `youtube.py update` reads each video from YouTube first and changes only the title and the
+  description (and the tags, if the course file has its own). Category, tags, languages and other
+  edits made in YouTube Studio stay. A language is filled in only where YouTube has none (left
+  out, YouTube sets en-US).
+- `update` needs `--only`: a correction never touches every video in the course at once.
+
 ## 0.1.0 — 2026-11-02
 
 The first version.
