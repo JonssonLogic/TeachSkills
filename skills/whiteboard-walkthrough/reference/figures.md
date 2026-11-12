@@ -68,7 +68,10 @@ gets a gap between the number and the ring in mathtext.
 The template's `_save` checks every text object before it writes the SVG: a character outside
 that list in plain text, or a "Glyph … missing" warning, stops the script with the label named.
 The figures reach the PDF as SVG with their text as outlines, so the PDF's font report cannot
-see them: this check is the only one.
+see them: this check is the only one. For the same reason `_save` writes the label size (the
+figure's largest text) into the SVG as a comment, `<!-- labels: 13 pt -->`, for `check`'s
+comparison of the printed sizes. A figure script made from an older template lacks it: copy the
+template's `_save` into it.
 
 ## Recipes
 
@@ -78,7 +81,7 @@ the board, and the photo is the authority for what was on it.
 
 | Figure | Recipe |
 |---|---|
-| A common scale | One `SCALE` for every figure of an example, so labels and arrows match; one label size `FS` (13 for figures shown at up to 70 % width, 15 for wide multi-panel figures). The labels print at `FS` only when the figure prints at its natural size, so judge the printed size, not `FS`: include figures without `width=` (a width that enlarges one figure by 17 % makes its labels look larger than the next figure's), and in a two-column `layout` give the figure a column at least as wide as its natural width (the text width is 16.6 cm), or put it above the text. Matplotlib's margins make the SVG about 0.78 of `canvas × SCALE`: a drawing unit prints at about 0.33 in (24 pt), and a 13 pt label is about 0.55 units tall. To see labels at their printed size: `render --pages N --page-dpi 200`. |
+| A common scale | One `SCALE` for every figure of an example, so labels and arrows match; one label size `FS` (13 for figures shown at up to 70 % width, 15 for wide multi-panel figures). The labels print at `FS` only when the figure prints at its natural size, so judge the printed size, not `FS`: include figures without `width=` (a width that enlarges one figure by 17 % makes its labels look larger than the next figure's), and in a two-column `layout` give the figure a column at least as wide as its natural width (the text width is 16.6 cm), or put it above the text. `check` computes each figure's printed label size (the size `_save` records in the SVG, times the figure's scale on the page) and warns about a figure more than 10 % from the others, or below 10 pt, with the cause: a `width=` that enlarges it, a column that shrinks it, or another `FS`. Matplotlib's margins make the SVG about 0.78 of `canvas × SCALE`: a drawing unit prints at about 0.33 in (24 pt), and a 13 pt label is about 0.55 units tall. To see labels at their printed size: `render --pages N --page-dpi 200`. |
 | Vector labels | Through the template's `vec('T', 'BC')`, which follows `VEC` (`\boldsymbol` or `\mathbb`, as in the preferences): `$\boldsymbol{T}_{BC}$`. An arrow along an axis is labelled with its component (`$R_{Ax}$`), an arrow at an angle with its vector. |
 | Free body diagrams | Unknown components in the positive axis directions where a joint is cut first, opposite where it is cut again; arrows start or end at the pin's edge; labels in the arrow's colour; a small axis triad; the body number circled in green. One diagram per body, and the same drawing code for the overview. |
 | A load hanging from a point | A short rope from the pin to a box (`sk.box`) with its mass written on it; cut free, a stub of rope with the force arrow continuing it. |

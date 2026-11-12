@@ -139,7 +139,9 @@ List the figures the document needs, one per idea (`reference/figures.md`), then
 figure script for the example from `examples/vagglyft_figures.py`: the problem's parameters at
 the top, one function per figure, every point computed from the parameters. Render, look with
 `walkthrough.py preview <svg> --photo <photo>`, fix, and repeat: two to five rounds is normal.
-The script refuses labels that the LaTeX look's figure font draws wrongly.
+The script refuses labels that the LaTeX look's figure font draws wrongly, and records each
+figure's label size, so that `check` can tell when a figure's labels print larger or smaller than
+the others'. Include figures without `width=`: their labels then print at the size drawn.
 
 ### Step 5: Write
 
@@ -215,7 +217,7 @@ folder; call the scripts with their full path. Settings come from the teacher's 
 | `uv run scripts/walkthrough.py look QMD [--companion]` | Step 5: the LaTeX look's front matter and Typst header; the code font folder. |
 | `uv run scripts/walkthrough.py outputs RUN.ipynb` | Step 3: every cell's output in the run notebook, as text. |
 | `uv run scripts/walkthrough.py nbsp QMD [--dry-run]` | Step 6, last: non-breaking spaces between numbers and units, and around "=". |
-| `uv run scripts/walkthrough.py check QMD [--course-file JSON]` | Step 6: video links and times, notation, decimals, symbols, figures, a companion's code against its notebook. Exit 1 on errors. |
+| `uv run scripts/walkthrough.py check QMD [--course-file JSON]` | Step 6: video links and times, notation, decimals, symbols, figures and the size their labels print at, a companion's code against its notebook. Exit 1 on errors. |
 | `uv run scripts/walkthrough.py render QMD [--pages N,M] [--page-dpi 200]` | Step 6: render, thumbnails, the layout and font report. |
 | `uv run scripts/walkthrough.py publish PDF --page PAGE --date YYYY-MM-DD [--companion] [--column C --after P] [--replace]` | Step 8: copy, column, link, page check, `cqs check`. |
 | `uv run examples/<example>_figures.py [name ...]` | Step 4: the example's figures (your copy of the template, in the example's folder). |

@@ -2,6 +2,17 @@
 
 Releases are tagged `whiteboard-walkthrough-vX.Y.Z` in the TeachSkills repository.
 
+## 0.2.0 — 2026-11-12
+
+- `check` compares the size the figures' labels print at: the label size the figure script drew
+  them at, times the figure's scale on the page (from its `width=`, or its natural size shrunk to
+  the text width or its layout column, as Quarto 1.7 and Typst place it). A figure whose labels
+  print more than 10 % from the other figures', or below 10 pt, gets a warning with the cause: a
+  `width=` that enlarges it, a column that shrinks it, or another label size in the script.
+- The figure template's `_save` records each figure's label size in its SVG
+  (`<!-- labels: 13 pt -->`). A figure script made from the 0.1.0 template has no such record and
+  its figures are not compared: copy the new `_save` into it.
+
 ## 0.1.0 — 2026-11-12
 
 The first version, built from the method worked out by hand on recorded worked examples.

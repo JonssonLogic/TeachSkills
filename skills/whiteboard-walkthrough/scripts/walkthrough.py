@@ -25,7 +25,8 @@ look     gives a walkthrough or companion the LaTeX look: its front matter and T
 nbsp     non-breaking spaces between numbers and units (and around "= 12") in prose and tables.
 outputs  each cell's output in a notebook run with its outputs, as text (Marimo's HTML unwrapped).
 check    the rules a script can check: video links and times, notation, decimals, symbols
-         outside the text font, figures, and for a companion its code against the notebook.
+         outside the text font, figures and the size their labels print at, and for a
+         companion its code against the notebook.
 render   quarto render, a thumbnail sheet of all pages, and a report: fonts outside the LaTeX
          look, headings at a page bottom, large empty areas, code wider than the page.
 publish  copies the PDF into the CQS files/ folder, adds the column to every week table if
@@ -156,6 +157,14 @@ INLINE_MATH = re.compile(r"\$(?=\S)(?:\\.|[^$\\\n])+?(?<=\S)\$(?!\d)")
 PROTECTED = re.compile(r"\$\$.*?\$\$|\$(?=\S)(?:\\.|[^$\\\n])+?(?<=\S)\$(?!\d)|`[^`\n]*`"
                        r"|\]\([^)\n]*\)|\{[^}\n]*\}|<!--.*?-->|<[^>\n]+>|https?://\S+")
 FIGURE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)[^)]*\)(\{[^}]*\})?")
+# The figure template's _save writes the label size into the SVG; check compares the printed sizes.
+LABEL_MARK = re.compile(r"<!--\s*labels:\s*([\d.]+)\s*pt\s*-->")
+LABEL_SPREAD = 0.10                                 # labels that differ more look different
+LABEL_MIN_PT = 10.0                                 # smaller than the 11 pt text: hard to read
+PAPER_PT = {"a4": 595.28, "a5": 419.53, "us-letter": 612.0, "letter": 612.0}
+# Quarto 1.7 writes a layout as a grid of fr columns with a 1em gutter, each cell a rect with
+# Typst's default inset of 5 pt per side (measured: a cell's content width matches to 0.1 pt).
+CELL_INSET_PT = 10.0
 
 
 def note(message):
@@ -985,6 +994,7 @@ def check_document(path, settings, course_file=None):
     check_links(links, info, path, course_file, add)
     check_code(code_blocks, body, first, info, path, kind, max_chars, add)
     check_figure_scripts(path, vectors, add)
+    check_figure_sizes(body, first, path, typst, add)
     return issues
 
 
@@ -1178,6 +1188,139 @@ def check_figure_scripts(path, vectors, add):
             if vectors == "bold-italic" and re.search(r"\\mathbb\{", line):
                 add("WARN", f"{script.name}:{k}", "a vector label in blackboard bold; the "
                                                   "preference is bold italic (\\boldsymbol)")
+
+
+def length_pt(value, default="px", em=11.0):
+    """A length such as "2.2cm", "300pt", "1em" or "300" (in the default unit) in points."""
+    m = re.fullmatch(r"\s*([\d.]+)\s*(pt|cm|mm|in|px|em)?\s*", str(value))
+    if not m:
+        return None
+    factor = {"pt": 1.0, "cm": 72 / 2.54, "mm": 72 / 25.4, "in": 72.0, "px": 0.75, "em": em}
+    return float(m.group(1)) * factor[m.group(2) or default]
+
+
+def svg_size(svg):
+    """(width, height) in points of an SVG, and the label size the figure template recorded in
+    it (None without the mark), or None if the file has no size."""
+    try:
+        head = svg.read_text(encoding="utf-8", errors="replace")[:4000]
+    except OSError:
+        return None
+    root = re.search(r"<svg\b[^>]*>", head)
+    if not root:
+        return None
+    size = []
+    for attr in ("width", "height"):
+        m = re.search(rf'(?<![\w-]){attr}="([^"]+)"', root.group(0))
+        size.append(length_pt(m.group(1)) if m else None)
+    if not size[0]:
+        return None
+    mark = LABEL_MARK.search(head)
+    return size[0], size[1], float(mark.group(1)) if mark else None
+
+
+def layout_fractions(attrs):
+    """The column fractions of a div's layout attribute: a list, [] for a layout this check
+    cannot read (several rows), None for a div without a layout."""
+    m = re.search(r'layout="\[([\d.,\s]+)\]"', attrs)
+    if m:
+        return [float(x) for x in m.group(1).split(",") if x.strip()]
+    m = re.search(r'layout-ncol="?(\d+)', attrs)
+    if m:
+        return [1.0] * int(m.group(1))
+    return [] if "layout" in attrs else None
+
+
+def figure_scale(attrs, natural, natural_h, container):
+    """The scale a figure prints at: its width= (of the container), else its height=, else its
+    natural size, shrunk to fit the container."""
+    w = re.search(r'(?<![\w-])width="?([\d.]+)(%|cm|mm|in|pt|px)?', attrs)
+    h = re.search(r'(?<![\w-])height="?([\d.]+)(cm|mm|in|pt|px)?', attrs)
+    if w and w.group(2) == "%":
+        return float(w.group(1)) / 100 * container / natural
+    if w:
+        return length_pt(w.group(1) + (w.group(2) or "px")) / natural
+    if h and natural_h:
+        return length_pt(h.group(1) + (h.group(2) or "px")) / natural_h
+    return min(natural, container) / natural
+
+
+def check_figure_sizes(body, first, path, typst, add):
+    """The figures' labels print at the size the figure script drew them at times the figure's
+    scale on the page. Warn about a figure whose labels print more than LABEL_SPREAD from the
+    others' (the median), or below LABEL_MIN_PT. Figures without the template's mark are
+    skipped."""
+    em = length_pt(typst.get("fontsize", "11pt"), default="pt") or 11.0
+    margin = typst.get("margin", "2.5cm")
+    margin = margin.get("x", "2.5cm") if isinstance(margin, dict) else margin
+    text_w = PAPER_PT.get(str(typst.get("papersize", "a4")).lower(), 595.28) \
+        - 2 * (length_pt(margin, default="pt") or 70.87)
+    stack, figures = [], []                 # the open divs: fractions, cells seen, width inside
+
+    def cell_width(div):
+        """The width of the next cell of a layout div, or None if it cannot be computed."""
+        fr, width = div["fractions"], div["width"]
+        div["cell"] += 1
+        if not fr or width is None:
+            return None
+        f = fr[div["cell"] % len(fr)]
+        return (width - (len(fr) - 1) * em) * f / sum(fr) - CELL_INSET_PT
+
+    for kind, n, line in blocks(body, first):
+        if kind != "text":
+            continue
+        fence = re.match(r"\s*:{3,}\s*(.*?)\s*$", line)
+        if fence:
+            if fence.group(1):
+                parent = stack[-1] if stack else None
+                if parent is None:
+                    width = text_w
+                elif parent["fractions"] is not None:
+                    width = cell_width(parent)
+                else:
+                    width = parent["width"]
+                stack.append({"fractions": layout_fractions(fence.group(1)), "cell": -1,
+                              "width": width})
+            elif stack:
+                stack.pop()
+            continue
+        for m in FIGURE.finditer(line):
+            target, attrs = m.group(1), m.group(2) or ""
+            if not target.lower().endswith(".svg"):
+                continue
+            size = svg_size(path.parent / target)
+            if not size or size[2] is None:
+                continue
+            if not stack:
+                container = text_w
+            elif stack[-1]["fractions"] is not None:       # a figure as a cell of the layout
+                container = cell_width(stack[-1])
+            else:
+                container = stack[-1]["width"]
+            if container is None:
+                continue
+            natural, natural_h, labels = size
+            scale = figure_scale(attrs, natural, natural_h, container)
+            name = re.search(r"#(fig-[\w-]+)", attrs)
+            figures.append((n, name.group(1) if name else target, labels, scale, labels * scale))
+    if not figures:
+        return
+    printed = sorted(f[4] for f in figures)
+    k = len(printed) // 2
+    median = printed[k] if len(printed) % 2 else (printed[k - 1] + printed[k]) / 2
+    for n, name, labels, scale, size in figures:
+        if scale > 1.02:
+            why = f"width= enlarges it to {scale:.0%} of its size: remove width="
+        elif scale < 0.98:
+            why = (f"it is shrunk to {scale:.0%} to fit: give it a wider column, put it above "
+                   f"the text, or draw its labels larger")
+        else:
+            why = f"its script draws them at {labels:g} pt"
+        if size < LABEL_MIN_PT:
+            add("WARN", n, f"{name}: its labels print at {size:.1f} pt, smaller than the text; {why}")
+        elif abs(size - median) > LABEL_SPREAD * median:
+            add("WARN", n, f"{name}: its labels print at {size:.1f} pt, the other figures' at "
+                           f"about {median:.1f} pt; {why}")
 
 
 def print_issues(issues, label):

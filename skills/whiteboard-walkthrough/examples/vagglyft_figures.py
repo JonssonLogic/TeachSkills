@@ -72,11 +72,15 @@ def text_problems(fig):
 
 def _save(fig, name):
     """Write the figure as SVG to OUT, after checking its text. A character that cmr10 draws
-    wrongly in plain text, or a glyph matplotlib reports missing, stops the script."""
+    wrongly in plain text, or a glyph matplotlib reports missing, stops the script. The SVG
+    records the label size (the largest text), which walkthrough.py check compares between the
+    figures as they print."""
     problems = text_problems(fig)
     if problems:
         sys.exit(f'{name}: cmr10 draws these wrongly; put them in math ($...$): '
                  + '; '.join(problems))
+    sizes = [t.get_fontsize() for t in fig.findobj(matplotlib.text.Text)
+             if t.get_visible() and t.get_text().strip()]
     OUT.mkdir(exist_ok=True)
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter('always')
@@ -86,6 +90,10 @@ def _save(fig, name):
         if 'missing from font' in str(w.message):
             sys.exit(f'{name}: {w.message}')
         warnings.showwarning(w.message, w.category, w.filename, w.lineno)
+    if sizes:
+        svg = OUT / name
+        head, _, rest = svg.read_text(encoding='utf-8').partition('\n')
+        svg.write_text(f'{head}\n<!-- labels: {max(sizes):g} pt -->\n{rest}', encoding='utf-8')
 
 
 def _canvas(xlim, ylim):

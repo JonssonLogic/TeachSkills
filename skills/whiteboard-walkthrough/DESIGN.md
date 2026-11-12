@@ -12,7 +12,7 @@ each section linked to the same moment in the video. When the example was also p
 Marimo or Jupyter notebook, in its own video), a second PDF, the **board-to-code companion**,
 shows how each line on the board becomes a line of code.
 
-**Status (2026-11-12):** version 0.1.0. The method was worked out by hand, with Claude, on two
+**Status (2026-11-12):** version 0.2.0. The method was worked out by hand, with Claude, on two
 recorded worked examples and one board-to-code companion in a first-year mechanics course; the
 teacher reviewed every draft, and the rules generalise their comments (the comments themselves
 are in their private feedback log). The skill was then built from this file's specification in a
@@ -147,6 +147,14 @@ modelling remarks. **Feedback categories** for the log: `structure`, `prose`, `n
   labels; `$60^\circ$` renders with a gap in mathtext, `$60\degree$` does not). It runs without
   warnings. The text check refused `45°` and `golvet är hårt` in plain text and passed
   `$45\degree$` and `$\mathrm{golvet\ är}$`.
+- **Printed label sizes** (0.2.0): how Quarto 1.7 and Typst place an SVG, measured with frames of
+  known size: natural size, shrunk to the text width (470.6 pt) if wider; `width=X%` of the
+  container, enlarging too; a unitless SVG width in px; in a layout, columns of `(text width −
+  1em) × fraction` less 10 pt (each cell is a `rect` with Typst's 5 pt inset), the same rules
+  inside it. `check`'s printed label sizes for the example's eight figures match the PDF to 0.05
+  pt (12.4–13.3 pt, the overview drawn at 15 pt and shrunk to 0.89); planted, `width=74%` (15.3
+  pt), a `[30,70]` column (9.0 pt, shrunk to 69 %) and a figure drawn at 11 pt were each reported
+  with their cause, a figure without the mark was skipped, and `render` saw none of them.
 - **Previews**: Typst (through `quarto typst compile`) renders the SVGs as the PDF shows them,
   gradients included.
 - **`publish`** in a throwaway CQS course (`cqs init`, CanvasQuartoSync 0.16.0) with the invented
@@ -272,10 +280,11 @@ shared/
 - Other notebooks and languages for the companion: MATLAB live scripts.
 - A review page, if teachers want to comment section by section instead of in the chat.
 - lecture-videos' switch to `shared/cqs_pages.py` (`pdf` and `check-page`), at its next change.
-- From the evals, not built yet: a `render` line with each figure's printed scale (a WARN when
-  label sizes differ by more than about 10 %); a `check` warning when `font-paths` is not the
-  folder `look` would choose now (a moved install); evals whose notebook and transcript differ
-  from the example's, so that a run cannot copy the example.
+- From the evals, not built: evals whose notebook and transcript differ from the example's (other
+  numbers, a renamed variable, a slip in the coding video), so that a run cannot copy the
+  example; planned before the next version. A `check` warning when `font-paths` is not the folder
+  `look` would choose now: not planned, since `render` already warns when the code font is
+  missing.
 
 ## Change history
 
@@ -322,3 +331,11 @@ shared/
     recipes as defaults under the board, printed label size, a negative number in math, the
     companion's notebook path, subtitle, widths and hand-over, logging praise and requests, a
     comment with two meanings, changing a link text after publishing.
+- 2026-11-12 (0.2.0), the teacher chose the first of the evals' open suggestions: a check of the
+  size the figures' labels print at. It is a `check` rule, not a `render` measurement: the
+  figures reach the PDF as outlines, so the size is computed before rendering, from the label
+  size the template's `_save` records in each SVG and the scale Quarto and Typst give the
+  figure (measured, see Verification). Tolerance 10 %: the eval's visible differences were 17–22
+  %, and a figure drawn at `FS` − 1 stays within it. A stale `font-paths` check was declined
+  (`render` covers it); evals with other material come before the next version. The skill is
+  evaluated next after the teacher's next worked example.
