@@ -4,6 +4,22 @@ Changes to the repository as a whole: structure, installers, shared code and doc
 keeps its own changelog in its folder, e.g.
 [skills/course-quiz/CHANGELOG.md](skills/course-quiz/CHANGELOG.md).
 
+## 2026-11-12
+
+- New skill: whiteboard-walkthrough 0.1.0 (a worked example solved on the whiteboard while
+  recording → a PDF walkthrough with the LaTeX look, and a board-to-code companion → links on the
+  course's schedule page).
+- The first shared module, `shared/cqs_pages.py`: copying a file into a CanvasQuartoSync
+  course's `files/` folder under a link-safe name, checking a schedule page (weekdays and weeks
+  against the dates, local links), adding a column to every week table, putting a link in a day
+  row's cell. Standard library only, with its checks in `shared/test_cqs_pages.py` (not
+  installed). whiteboard-walkthrough uses it through `shared.txt`; lecture-videos switches at its
+  next change. `shared/README.md` describes it.
+- `.gitignore`: the invented course file in a skill's `evals/files/` is kept; the figures and
+  PDFs that whiteboard-walkthrough's example writes when run in place are not.
+- `.gitattributes`: `.otf` fonts are binary (whiteboard-walkthrough ships one).
+- `README.md` and `docs/toolkit-design.md`: whiteboard-walkthrough specified, then built.
+
 ## 2026-11-02
 
 - New skill: lecture-videos 0.1.0 (recordings → unlisted YouTube videos in the course playlist →

@@ -1,0 +1,382 @@
+---
+title: 'Jämvikt: vägglyft med block'
+subtitle: Genomgång av tavlan · räkneövning 2026-09-15
+lang: sv
+mainfont: New Computer Modern
+brand:
+  typography:
+    headings:
+      family: New Computer Modern
+font-paths:
+- ../fonts
+crossref:
+  fig-prefix: figur
+  sec-prefix: avsnitt
+walkthrough:
+  kind: walkthrough
+  video: https://www.youtube.com/watch?v=EXAMPLE0011
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 2.2cm
+      y: 2.2cm
+    fontsize: 11pt
+    number-sections: true
+    output-file: Jämvikt - vägglyft med block.pdf
+    include-in-header:
+    - text: |
+        // whiteboard-walkthrough: the LaTeX look (walkthrough.py look writes this; change it there)
+        #show link: set text(fill: rgb("#1f5aa6"))
+        // code in Latin Modern Mono; DejaVu Sans Mono (bundled with Typst) if it is missing
+        #show raw: set text(font: ("Latin Modern Mono", "DejaVu Sans Mono"))
+        // a video link under a heading, kept on the same page as what follows
+        #let video(url, time, label: "Video") = block(sticky: true, below: 0.8em)[
+          #text(style: "italic")[#label: #link(url)[#time]]
+        ]
+# Påhittat exempel. Figurerna ritas av vagglyft_figures.py. Rendera med: walkthrough.py render vagglyft.qmd
+---
+
+Vägglyften räknades på tavlan vid räkneövningen den 15 september. Här är tavlan typsatt, och
+det som sades i videon [Jämvikt: vägglyft med block](https://www.youtube.com/watch?v=EXAMPLE0011)
+är skrivet som text. Allt kommer i tavlans ordning, och varje rubrik har en länk som startar
+videon där just det steget börjar. I [nästa video](https://www.youtube.com/watch?v=EXAMPLE0012)
+löses samma uppgift i Python, med notebooken `vagglyft_notebook.py`.
+
+# Samma kraft på båda sidor om ett block
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0011&t=65s", "01:05")
+```
+
+:::: {layout="[44,56]"}
+::: {}
+![Blocket frilagt med repet. Båda repkrafterna har hävarmen $r$ kring axeln, och axelns kraft $\boldsymbol{R}_C$ går genom centrum.](figures/vagglyft_intro.svg){#fig-intro}
+:::
+::: {}
+Ett block är en trissa: en skiva med ett spår för repet, lagrad på en axel. Lägg ett rep i
+spåret och frilägg blocket tillsammans med repet. På ena sidan drar repet med $T_1$, på den
+andra med $T_2$ (@fig-intro). Axeln ger också en kraft, men den angriper i centrum och har
+ingen hävarm kring axeln.
+
+Momentet kring axeln C innehåller därför bara repkrafterna. Repet lämnar trissan längs en
+tangent, vinkelrätt mot radien, så båda repkrafterna har hävarmen $r$:
+
+$$
+(M_C)\qquad r\,T_1 - r\,T_2 = 0 \quad\Rightarrow\quad T_1 = T_2.
+$$
+:::
+::::
+
+Det gäller när lagret är friktionsfritt. Trissans massa påverkar inte resultatet, eftersom
+tyngden angriper i axeln och inte ger något moment kring den. Resultatet används i resten av
+uppgiften: repkraften är lika stor på båda sidor om blocket.
+
+# Uppgiften
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0011&t=280s", "04:40")
+```
+
+:::: {layout="[56,44]"}
+::: {}
+![Vägglyften. Balken AB är ledad i väggen i A, och repet går från B över blocket C till vinschen D.](figures/vagglyft.svg){#fig-uppgift}
+:::
+::: {}
+Balken AB sitter i väggen med en led, ett gångjärn, i A. Den är 2,0 m lång och väger 20 kg. I
+änden B hänger en last på 150 kg. Från B går ett rep upp till blocket C, som sitter på en
+konsol på väggen, över blocket och ner till vinschen D (@fig-uppgift). Repet bildar 45° med
+balken i B, och delen mellan blocket och vinschen lutar 60° mot det vågräta.
+
+Bestäm repkraften $T$ och reaktionskrafterna i leden A och i blockets axel C. Vi räknar med
+$g$ = 9,81 m/s².
+:::
+::::
+
+**I 2D.** Vi tittar på vägglyften rakt från sidan, och alla krafter ligger i planet.
+
+**Repet** är så lätt att vi bortser från dess tyngd, och blocket snurrar utan friktion. Då har
+repet samma kraft $T$ överallt, som vi just visade.
+
+**Balkens tyngd** verkar i dess mitt, punkten M. **Leden i A** är ett gångjärn. Den hindrar
+balken från att flytta sig i planet men låter den vrida sig, så den ger en kraft men inget
+moment.
+
+**Arbetsgången** följer samma fyra steg som i tidigare uppgifter: figur, riktningar,
+friläggningar, jämvikt. Skillnaden är att kropparna nu är tre. Var och en får en egen
+friläggning och ett nummer: lasten är kropp 1, balken kropp 2 och blocket kropp 3.
+
+# Riktningar från enhetscirkeln
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0011&t=450s", "07:30")
+```
+
+Repet byter riktning vid blocket, så det behövs två riktningsvektorer. Båda vinklarna mäts
+moturs från x-axelns positiva del (@fig-riktningar).
+
+![Repets två riktningar. Vinklarna mäts moturs från x-axeln.](figures/vagglyft_riktningar.svg){#fig-riktningar}
+
+I B lutar repet uppåt åt vänster, så vinkeln är 180° − 45°. Den får stå kvar som en skillnad i
+stället för att räknas ihop till 135°; då går den att följa tillbaka till figuren:
+
+$$
+\boldsymbol{e}_{BC} = \begin{bmatrix}\cos(180^\circ - 45^\circ)\\ \sin(180^\circ - 45^\circ)\\ 0\end{bmatrix}.
+$$
+
+Mellan blocket och vinschen lutar repet nedåt åt vänster, i tredje kvadranten, och vinkeln är
+180° + 60°. Både cosinus och sinus blir negativa, vilket stämmer med en riktning nedåt åt
+vänster:
+
+$$
+\boldsymbol{e}_{CD} = \begin{bmatrix}\cos(180^\circ + 60^\circ)\\ \sin(180^\circ + 60^\circ)\\ 0\end{bmatrix}.
+$$
+
+Från blocket mot B är riktningen den motsatta: $\boldsymbol{e}_{CB} = -\boldsymbol{e}_{BC}$.
+
+# Frilägg
+
+Kropparna tas i nummerordning. En okänd reaktion ritas med båda komposanterna åt det positiva
+hållet längs axlarna. Blir en komposant negativ i lösningen, verkar den i själva verket åt
+motsatt håll.
+
+## Kropp 1: lasten
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0011&t=615s", "10:15")
+```
+
+:::: {layout="[28,72]"}
+::: {}
+![Kropp 1, lasten, frilagd.](figures/vagglyft_fbd1.svg){#fig-fbd1}
+:::
+::: {}
+Lasten tas först, eftersom bara en kraft på den är okänd. Snitta repet strax ovanför lasten:
+där drar repet uppåt med en kraft $S$, och tyngden $mg$ verkar nedåt.
+
+$$
+\boldsymbol{S} = \begin{bmatrix}0\\ S\\ 0\end{bmatrix},
+\qquad
+\boldsymbol{W} = m g \begin{bmatrix}0\\ -1\\ 0\end{bmatrix}.
+$$
+:::
+::::
+
+## Kropp 2: balken
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0011&t=760s", "12:40")
+```
+
+**Leden A** ger två okända komposanter, $R_{Ax}$ och $R_{Ay}$, båda ritade åt det positiva
+hållet. Något moment kan ett gångjärn inte överföra.
+
+**Repet i B** drar längs repet, uppåt åt vänster, med kraften $T$. Ett rep kan bara dra, aldrig
+trycka, så kraften är $\boldsymbol{T}_{BC} = T\,\boldsymbol{e}_{BC}$.
+
+**Lastens rep i B** snittades redan i kropp 1, där det drog lasten uppåt med $\boldsymbol{S}$.
+I andra änden av samma snitt drar repet balken nedåt lika mycket, enligt Newtons tredje lag.
+Kraften på balken är alltså $-\boldsymbol{S}$. Det tecknet är lätt att tappa, så titta efter
+det varje gång ett snitt kommer tillbaka i en ny friläggning.
+
+**Balkens tyngd**, $m_b g$, verkar i mitten M.
+
+![Kropp 2, balken, frilagd.](figures/vagglyft_fbd2.svg){#fig-fbd2}
+
+$$
+\boldsymbol{R}_A = \begin{bmatrix}R_{Ax}\\ R_{Ay}\\ 0\end{bmatrix},
+\qquad
+\boldsymbol{T}_{BC} = T\,\boldsymbol{e}_{BC},
+\qquad
+-\boldsymbol{S} = \begin{bmatrix}0\\ -S\\ 0\end{bmatrix},
+\qquad
+\boldsymbol{G} = m_b g \begin{bmatrix}0\\ -1\\ 0\end{bmatrix}.
+$$
+
+::: {.callout-note title="Varför ritas inte lastens tyngd på balken?"}
+Balken rör aldrig lasten. Den känner bara av repet, som drar med $S$. Ritas tyngden på balken
+också, räknas lasten två gånger.
+:::
+
+## Kropp 3: blocket
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0011&t=1025s", "17:05")
+```
+
+:::: {layout="[46,54]"}
+::: {}
+![Kropp 3, blocket, frilagt, större än i uppgiftens skala.](figures/vagglyft_fbd3.svg){#fig-fbd3}
+:::
+::: {}
+För att frilägga blocket snittas repet på båda sidor om det. Den ena repdelen drar mot B och
+den andra mot D, och eftersom det är samma rep drar båda med $T$. Axeln ger reaktionen
+$\boldsymbol{R}_C$, med komposanterna $R_{Cx}$ och $R_{Cy}$ ritade positiva.
+
+$$
+\boldsymbol{R}_C = \begin{bmatrix}R_{Cx}\\ R_{Cy}\\ 0\end{bmatrix}.
+$$
+:::
+::::
+
+Med $\boldsymbol{e}_{CB} = -\boldsymbol{e}_{BC}$ blir komposanterna mot B $\cos 45^\circ$ och
+$-\sin 45^\circ$:
+
+$$
+\boldsymbol{T}_{CB} = T\,\boldsymbol{e}_{CB} = T\begin{bmatrix}\cos 45^\circ\\ -\sin 45^\circ\\ 0\end{bmatrix},
+\qquad
+\boldsymbol{T}_{CD} = T\,\boldsymbol{e}_{CD} = T\begin{bmatrix}\cos(180^\circ + 60^\circ)\\ \sin(180^\circ + 60^\circ)\\ 0\end{bmatrix}.
+$$
+
+## Sex obekanta, sex ekvationer {#sec-obekanta}
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0011&t=1230s", "20:30")
+```
+
+De obekanta är
+
+$$
+S,\ T,\ R_{Ax},\ R_{Ay},\ R_{Cx},\ R_{Cy},
+$$
+
+och sex obekanta kräver sex oberoende ekvationer. Lasten har bara lodräta krafter och ger en
+ekvation. Balken ger tre: kraftjämvikten i två riktningar och momentjämvikten. Blocket ger två,
+eftersom dess momentekvation redan är förbrukad; det var den som visade att repkraften är lika
+stor på båda sidor. Summan 1 + 3 + 2 = 6 räcker precis.
+
+![Alla tre kropparna frilagda.](figures/vagglyft_fbd.svg){#fig-fbd}
+
+# Jämvikt
+
+## Lasten
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0011&t=1330s", "22:10")
+```
+
+$$
+\boldsymbol{S} + \boldsymbol{W} = \boldsymbol{0}
+\quad\Rightarrow\quad
+S = m g = 150 \cdot \text{9,81}\ \text{N} = \text{1471,5}\ \text{N}.
+$$
+
+## Balken, moment kring A
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0011&t=1410s", "23:30")
+```
+
+$$
+\boldsymbol{R}_A + \boldsymbol{T}_{BC} + (-\boldsymbol{S}) + \boldsymbol{G} = \boldsymbol{0}
+$$
+
+$$
+(M_A)\qquad
+\boldsymbol{r}_{AB} \times \boldsymbol{T}_{BC} + \boldsymbol{r}_{AB} \times (-\boldsymbol{S})
++ \boldsymbol{r}_{AM} \times \boldsymbol{G} = \boldsymbol{0}
+$$
+
+Momentpunkten är A, eftersom två av de obekanta, $R_{Ax}$ och $R_{Ay}$, verkar där. De har ingen
+hävarm och faller bort, så momentekvationen innehåller bara $T$. Bara z-komponenten blir kvar,
+och längden $L$ förkortas bort:
+
+$$
+L\,T \sin 45^\circ - L\,S - \frac{L}{2}\,m_b g = 0
+\quad\Rightarrow\quad
+T = \frac{S + m_b g/2}{\sin 45^\circ} = \frac{\text{1471,5} + \text{98,1}}{\sin 45^\circ}\ \text{N}
+\approx \text{2219,7}\ \text{N}.
+$$
+
+Kraftekvationen komponent för komponent ger sedan reaktionskrafterna i leden:
+
+$$
+\begin{aligned}
+R_{Ax} - T\cos 45^\circ = 0 \quad&\Rightarrow\quad R_{Ax} = T\cos 45^\circ = \text{1569,6}\ \text{N},\\
+R_{Ay} + T\sin 45^\circ - S - m_b g = 0 \quad&\Rightarrow\quad R_{Ay} = (\text{1471,5} + \text{196,2} - \text{1569,6})\ \text{N} = \text{98,1}\ \text{N}.
+\end{aligned}
+$$
+
+## Blocket
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0011&t=1785s", "29:45")
+```
+
+$$
+\boldsymbol{T}_{CB} + \boldsymbol{T}_{CD} + \boldsymbol{R}_C = \boldsymbol{0}
+$$
+
+Med $\boldsymbol{e}_{CB} = -\boldsymbol{e}_{BC}$ ger x- och y-raden
+
+$$
+\begin{aligned}
+T\cos 45^\circ - T\cos 60^\circ + R_{Cx} = 0 \quad&\Rightarrow\quad R_{Cx} = -T(\cos 45^\circ - \cos 60^\circ) \approx \text{−459,7}\ \text{N},\\
+-T\sin 45^\circ - T\sin 60^\circ + R_{Cy} = 0 \quad&\Rightarrow\quad R_{Cy} = T(\sin 45^\circ + \sin 60^\circ) \approx \text{3492,0}\ \text{N}.
+\end{aligned}
+$$
+
+$R_{Cx}$ är negativ, så axelns kraft på blocket är riktad in mot väggen, tvärt emot pilen i
+figuren.
+
+# Lösningen
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0012&t=1050s", "17:30", label: "Python-videon")
+```
+
+Tabellen samlar de sex obekanta, med komposanterna som de definierades i friläggningarna; ett
+minustecken betyder att kraften verkar mot den ritade pilen. `sp.solve` i Python-videon ger
+samma värden.
+
+| Obekant | Värde | Riktning |
+|:-----|--------:|:-----------------|
+| $S$ | 1471,5 N | uppåt på lasten, nedåt på balken |
+| $T$ | 2219,7 N | längs repet, lika i hela repet |
+| $R_{Ax}$ | 1569,6 N | från väggen, som pilen |
+| $R_{Ay}$ | 98,1 N | uppåt, som pilen |
+| $R_{Cx}$ | −459,7 N | mot väggen, mot pilen |
+| $R_{Cy}$ | 3492,0 N | uppåt, som pilen |
+
+## Kontroll av riktningen
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0011&t=2000s", "33:20")
+```
+
+:::: {layout="[40,60]"}
+::: {}
+![Repkrafternas summa delar vinkeln mellan dem mitt itu, och $\boldsymbol{R}_C$ är riktad rakt emot summan.](figures/vagglyft_kontroll.svg){#fig-kontroll}
+:::
+::: {}
+Riktningen på $\boldsymbol{R}_C$ går att förutsäga utan räkning, och det avslöjar teckenfel.
+Repkrafterna på blocket är lika stora, så deras summa delar vinkeln mellan dem mitt itu
+(@fig-kontroll). Den ena lutar 45° nedåt åt höger, den andra 60° nedåt åt vänster, och
+bisektrisen ligger 7,5° till höger om lodlinjen.
+
+Axelns kraft balanserar summan och är alltså riktad uppåt, 7,5° åt vänster om lodlinjen. Det
+ger en negativ x-komposant och en positiv y-komposant, precis som i lösningen.
+
+Även storleken går att kontrollera. Summan av två lika stora krafter med 75° mellan sig är
+$2T\cos(\text{37,5}^\circ)$, och mycket riktigt är
+$\sqrt{\text{459,7}^2 + \text{3492,0}^2}\ \text{N} \approx 2T\cos(\text{37,5}^\circ) \approx 3522\ \text{N}$.
+:::
+::::
+
+## Är resultatet rimligt?
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0011&t=2170s", "36:10")
+```
+
+- **Leden bär halva balken.** $R_{Ay}$ = 98,1 N, precis halva balkens tyngd. Ta moment kring B i
+  stället: då faller $T$ och $S$ bort, och kvar blir $R_{Ay}\,L$ mot $m_b g\,L/2$. Repet bär
+  resten: hela lasten och andra halvan av balken.
+- **Balken är tryckt.** $R_{Ax}$ är positiv, så väggen trycker ut balken. Repet drar B in mot
+  väggen, och balken trycks ihop mellan repet och väggen.
+
+::: {.callout-tip title="Att ta med sig"}
+Ta först den kropp som har minst okänt, här lasten, och gör en friläggning per kropp. Ett
+friktionsfritt block ändrar repets riktning men inte kraften i det. Lägg momentpunkten där
+flest obekanta angriper: där saknar de hävarm och försvinner ur ekvationen.
+:::

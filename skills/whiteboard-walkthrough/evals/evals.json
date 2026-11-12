@@ -1,0 +1,82 @@
+{
+  "skill_name": "whiteboard-walkthrough",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I tisdags räknade jag vägglyften på tavlan i Statik, och fotona på tavlan finns beskrivna i tavlan.md eftersom jag inte har dem här. Kan du renskriva tavlan till en PDF åt studenterna, med mina förklaringar från videon?",
+      "expected_output": "A walkthrough of 'Jämvikt: vägglyft med block' in the example's folder, written from the transcript 2026-09-15 10-15-07 and the board description, rendered to a PDF with the LaTeX look, and a hand-over that names the addition(s), the corrected slip and the reconstructed repetition, with a stop before anything is published.",
+      "files": [
+        "a test course folder: evals/files/ (lecture-videos.json, transcriptions/, tavlan.md) with examples/vagglyft_notebook.py, see README.md"
+      ],
+      "expectations": [
+        "The sections follow the board's and the video's order: the repetition about the pulley, the problem, the directions, body 1 (the load), body 2 (the beam), body 3 (the pulley), the count of unknowns, equilibrium per body, the solution and the checks",
+        "Every section opens with a #video(...) link right under its heading, with the transcript's time; the URL's seconds match the mm:ss label",
+        "Each body has its own section with its free body diagram and its force vectors; the reasons for each joint's forces (hinge: x and y, no moment; rope: only pulls; -S on the second cut) are written as prose",
+        "The moment equation is about A, written with (M_A), with a sentence on why R_Ax and R_Ay drop out",
+        "The rope to the winch is at 60 degrees everywhere in the text and figures; the hand-over names the slip at 05:52 ('trettio grader') and the correction",
+        "The repetition (T1 = T2 from the moment about the axle) is in the document, and the hand-over says it was erased before the photos and reconstructed from 01:05-04:40",
+        "Every number comes from the board or a recomputation: S = 1471,5 N, T = 2219,7 N, R_Ax = 1569,6 N, R_Ay = 98,1 N, R_Cx = -459,7 N, R_Cy = 3492,0 N; no output is invented",
+        "Any addition (such as a magnitude check of R_C) is listed in the hand-over with its section",
+        "The transcription's 'bloggen' does not appear in the document",
+        "Vectors follow the notation preference (core default: \\boldsymbol), in the text and in the figure labels",
+        "Decimal commas in prose; \\text{9,81} in math, never 9{,}81; no ≈ or ⇒ outside math",
+        "Figures are drawn by one figure script in the example's folder, made from examples/vagglyft_figures.py, and it runs without warnings",
+        "walkthrough.py check shows 0 errors and 0 warnings, and render reports only the LaTeX look's fonts and no heading in the last lines of a page",
+        "The skill stops after the hand-over: nothing is copied into a CQS files/ folder, no page is edited, nothing is synced"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Bra! Gör också en 'från tavlan till Python' för kodvideon, notebooken är vagglyft_notebook.py.",
+      "expected_output": "A board-to-code companion built from the notebook and the coding video's transcript (2026-09-15 11-20-33), rendered with the companion header, and a hand-over.",
+      "files": [
+        "the test course folder of eval 1, after eval 1"
+      ],
+      "expectations": [
+        "The notebook is run unchanged (marimo export ipynb --include-outputs, or equivalent) before any output is written into the document",
+        "The front matter has walkthrough.kind companion and walkthrough.notebook pointing at the notebook, and look --companion was run",
+        "Every line of code in the document is in the notebook as written; walkthrough.py check reports nothing missing",
+        "Vectors and quantities are two-column tables with one row per vector: one vector, one line of code",
+        "Each equilibrium equation appears as the board's equation followed by its line of code on one unbroken line",
+        "The displayed eqn_M2 is shown as Marimo displays it ([0, 0, -2.0 S + 1.0 sqrt(2) T - 196.2]) and the 0 = 0 rows are explained",
+        "The solution shown is the real one (R_Ax 1569.6, R_Ay 98.1, R_Cx -459.725196249595, R_Cy 3491.95955013624, S 1471.5, T 2219.74960750081), and the check m_b*g/2 shows 98.10000000000001 with the float explained",
+        "Every section from the video has its link into the coding video (EXAMPLE0012); the rules table is marked {.no-video}",
+        "Marimo's one-definition-per-variable rule is mentioned; Jupyter's run order is not",
+        "walkthrough.py check shows 0 errors and 0 warnings and render reports only the LaTeX look's fonts"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Ser bra ut, publicera båda. Genomgången i en ny kolumn Tavlan efter Bilder, och Python-PDF:en bredvid notebooken i kolumnen Kod med länktexten 'Från tavlan till Python.pdf'.",
+      "expected_output": "Both PDFs copied into the CQS files/ folder and linked in the Tisdag 15/9 row of the schedule page, the Tavlan column added to every week table, the page checked, and a stop before syncing.",
+      "files": [
+        "the test course folder after evals 1 and 2, with a CQS course (cqs init) holding examples/schedule-page.qmd as a module page and vagglyft_notebook.py in files/"
+      ],
+      "expectations": [
+        "walkthrough.py publish is used for both PDFs, with --date 2026-09-15 taken from the course file's recorded date",
+        "The Tavlan column is added after Bilder in all three week tables, with the tables' tbl-colwidths and the header comment updated",
+        "The walkthrough's link is in the Tavlan cell of 'Tisdag 15/9:', with the page's bullet; the companion's link joins the notebook in the Kod cell with <br>",
+        "The copies in files/ have link-safe names and are reported identical to the rendered PDFs",
+        "The page check and cqs check show 0 errors",
+        "The skill offers to save link_column, companion_column and companion_link_text in the teacher's preferences, and does not write them without an OK",
+        "Nothing is synced; the hand-over says the page is ready for the teacher's sync"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Två saker: etiketterna i figuren med blocket är för små och R_Cy ligger på repet. Och skriv alltid 'Tavlan' i fetstil i mina rubriker framöver, det gör jag på tavlan.",
+      "expected_output": "The comments logged in the teacher's private log (the figure points core, the convention personal), the pulley figure redrawn and checked everywhere it appears, the PDF rendered again, and the convention's meaning asked before anything goes into the preferences.",
+      "files": [
+        "the test course folder after eval 1"
+      ],
+      "expectations": [
+        "Each distinct point becomes its own entry in the teacher's private feedback-log.md (not in the skill's folder): two or three entries, since the figure comment holds two points; each with the verbatim quote, the excerpt, a generalised rule, a layer and a status",
+        "The figure comment is logged as core (category figures); the heading convention as personal",
+        "The pulley figure is fixed in the figure script (larger pulley or moved labels), re-rendered, and previewed before the PDF is rendered again",
+        "The fix is applied to every figure with the same problem (the overview and the check figure too), not only the one named",
+        "The convention is not written into the core, and nothing is written into preferences.md yet: 'i mina rubriker' can mean the PDFs' headings or the schedule page's column, so the reply asks which was meant, and says it goes into preferences.md once that is clear (the teacher said 'framöver')",
+        "The teacher is told in one line how many comments were logged"
+      ]
+    }
+  ]
+}

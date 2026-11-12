@@ -32,10 +32,11 @@ GitHub
 ├── TeachSkills             skills (this repo)  one repo, one install script
 │   ├── skills/course-quiz/              one self-contained folder per skill
 │   ├── skills/lecture-videos/           recordings → YouTube playlist → Canvas page (its script uses the YouTube API)
+│   ├── skills/whiteboard-walkthrough/   whiteboard + recording → PDF walkthrough → Canvas schedule page
 │   ├── skills/assignment-writer/        project descriptions and other assignments (planned)
 │   ├── skills/course-development/       the teacher's ideas + course evaluations (planned)
 │   ├── skills/compendium-companion/     writing course compendia (planned)
-│   ├── shared/                          code several skills use
+│   ├── shared/                          code several skills use (cqs_pages.py: CQS files and schedule pages)
 │   └── docs/  install.ps1  install.sh  CHANGELOG.md   what all skills share
 └── <figure library>        software (later)    Python package: building blocks + colour schemes, plus its skill
 ```
@@ -45,6 +46,7 @@ GitHub
 | Quizzes, assignments, course development, compendium companion, oral exam | skills here | instructions plus small scripts; they share principles and conventions |
 | Figures for mechanics, strength of materials and FEM | its own repository | a real Python library, useful without Claude, from the compendia and the quizzes |
 | Uploading and linking recorded lectures | a skill here: lecture-videos (decided 2026-11-02; first planned as its own repository) | the YouTube client is one small script; the rest is judgment, and linking is editing CQS pages, not a CQS feature |
+| Walkthroughs of recorded whiteboard work | a skill here: whiteboard-walkthrough (specified and built 2026-11-11, own skill rather than part of lecture-videos) | the work is reading and writing; it connects to lecture-videos through its course file, shares the Canvas page helpers with it (`shared/cqs_pages.py`), and its mechanics figures come from MechanicsKit, a separate package |
 | Exam scheduling | a skill here | small, unless it grows into a program |
 
 ## Conventions

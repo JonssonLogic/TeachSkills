@@ -1,0 +1,30 @@
+---
+title: "Räkneövningar"
+# Varje vecka är en egen tabell, med veckan först i rubrikraden: | Vecka 37 | Ämne | Bilder | Video | Kod |
+canvas:
+  type: page
+  published: true
+---
+
+Inspelningar, bilder och kod från räkneövningarna i statik.
+
+| Vecka 37 | Ämne | Bilder | Video | Kod |
+|:---|:---|:---|:---|:---|
+| Tisdag 8/9: | • Krafter i planet |  |  |  |
+| Torsdag 10/9: | • Moment |  |  |  |
+
+: {.striped tbl-colwidths="[16,30,16,22,16]"}
+
+| Vecka 38 | Ämne | Bilder | Video | Kod |
+|:---|:---|:---|:---|:---|
+| Tisdag 15/9: | • Jämvikt: vägglyft med block <br> • Jämvikt i Python: vägglyft med block |  | • [Jämvikt: vägglyft med block](https://www.youtube.com/watch?v=EXAMPLE0011) <br> • [Jämvikt i Python: vägglyft med block](https://www.youtube.com/watch?v=EXAMPLE0012) | • [vagglyft_notebook.py](../files/vagglyft_notebook.py) |
+| Torsdag 17/9: | • Friktion |  |  |  |
+
+: {.striped tbl-colwidths="[16,30,16,22,16]"}
+
+| Vecka 39 | Ämne | Bilder | Video | Kod |
+|:---|:---|:---|:---|:---|
+| Tisdag 22/9: |  |  |  |  |
+| Torsdag 24/9: |  |  |  |  |
+
+: {.striped tbl-colwidths="[16,30,16,22,16]"}

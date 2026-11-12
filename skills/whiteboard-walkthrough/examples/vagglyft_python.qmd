@@ -1,0 +1,327 @@
+---
+title: 'Från tavlan till Python: vägglyft med block'
+subtitle: Så blir tavlan kod i Marimo · räkneövning 2026-09-15
+lang: sv
+mainfont: New Computer Modern
+brand:
+  typography:
+    headings:
+      family: New Computer Modern
+font-paths:
+- ../fonts
+crossref:
+  fig-prefix: figur
+  sec-prefix: avsnitt
+walkthrough:
+  kind: companion
+  video: https://www.youtube.com/watch?v=EXAMPLE0012
+  notebook: vagglyft_notebook.py
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 2.2cm
+      y: 2.2cm
+    fontsize: 11pt
+    number-sections: true
+    output-file: Från tavlan till Python - vägglyft med block.pdf
+    include-in-header:
+    - text: |
+        // whiteboard-walkthrough: the LaTeX look (walkthrough.py look writes this; change it there)
+        #show link: set text(fill: rgb("#1f5aa6"))
+        // code in Latin Modern Mono; DejaVu Sans Mono (bundled with Typst) if it is missing
+        #show raw: set text(font: ("Latin Modern Mono", "DejaVu Sans Mono"))
+        // a video link under a heading, kept on the same page as what follows
+        #let video(url, time, label: "Video") = block(sticky: true, below: 0.8em)[
+          #text(style: "italic")[#label: #link(url)[#time]]
+        ]
+        // the companion: code small enough that the longest equation fits on one line
+        #show raw.where(block: true): set text(size: 9pt)
+        // one row per vector: the board and the code side by side, centred on each other
+        #set table.cell(align: left + horizon)
+        #set table(inset: (x: 5pt, y: 8pt))
+        // math in a table cell in display style, full size as on the board
+        #show table.cell: cell => {
+          show math.equation.where(block: false): it => {
+            if it.has("label") and it.label == <cell-display> { it }
+            else { [#math.equation(block: false, math.display(it.body)) <cell-display>] }
+          }
+          cell
+        }
+        // an equation from the board stays on the same page as its line of code
+        #show math.equation.where(block: true): it => block(sticky: true, it)
+# Påhittat exempel. Koden är cellerna i vagglyft_notebook.py. Rendera med: walkthrough.py render vagglyft_python.qmd
+---
+
+Handräkningen från tavlan finns i genomgången *Jämvikt: vägglyft med block*. I videon
+[Jämvikt i Python: vägglyft med block](https://www.youtube.com/watch?v=EXAMPLE0012)
+programmeras samma lösning i en Marimo-notebook, `vagglyft_notebook.py`, som ligger på Canvas,
+och SymPy löser ekvationerna.
+
+Dokumentet följer notebookens celler i tur och ordning och ställer varje uttryck från tavlan
+bredvid koden som motsvarar det. Tabellerna har två kolumner, tavlan och koden, och varje vektor
+får en egen rad. Ekvationerna tar mer plats och står i stället ovanför sin kodrad.
+
+# Från tavla till kod {.no-video}
+
+| På tavlan | I Python | Regeln |
+|:-----------------------|:-----------------------------|:---------------------------------------------|
+| $\boldsymbol{r}_{AB}$ | `rr_AB` | Vektornamn skrivs med bokstaven två gånger. |
+| $R_{Ax}$ | `R_Ax` | Det som står nedsänkt kommer efter ett understreck. |
+| $\begin{bmatrix}R_{Ax}\\ R_{Ay}\\ 0\end{bmatrix}$ | `sp.Matrix([R_Ax, R_Ay, 0])` | Tre komposanter, även i planet: z blir 0. |
+| $180^\circ - 45^\circ$ | `sp.rad(180-45)` | `sp.sin` och `sp.cos` vill ha vinkeln i radianer. |
+| 9,81 | `9.81` | Python skriver decimaltal med punkt. |
+| $\boldsymbol{r}_{AB} \times \boldsymbol{T}_{BC}$ | `rr_AB.cross(TT_BC)` | Kryssprodukten anropas på hävarmen, med kraften som argument. |
+| $-\boldsymbol{S}$ | `-SS` | Minustecknet sätts framför namnet. |
+| $\boldsymbol{0}$ | `sp.Matrix([0,0,0])` | Högerledet i varje jämviktsekvation. |
+| $\boldsymbol{a} = \boldsymbol{b}$ | `sp.Eq(aa, bb)` | `sp.Eq` tar de två leden som argument. |
+
+Resten av koden följer av de här reglerna.
+
+# Ny notebook och indata
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0012&t=0s", "00:00")
+```
+
+Starta Marimo i mappen där notebooken ska ligga och skapa en ny notebook. Första cellen
+importerar de två biblioteken, och knappen + under en cell lägger till nästa.
+
+```python
+import marimo as mo
+import sympy as sp
+```
+
+## Indata
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0012&t=130s", "02:10")
+```
+
+| På tavlan | I Marimo |
+|:-------------------------------------|:-------------------------------------------------------------|
+| $m = 150\ \text{kg}$ | `m = 150 # kg, lasten` |
+| $m_b = 20\ \text{kg}$ | `m_b = 20 # kg, balken` |
+| $g = \text{9,81}\ \text{m/s}^2$ | `g = 9.81 # m/s^2` |
+| $L = \text{2,0}\ \text{m}$ | `L = 2.0 # m, balkens längd` |
+
+Indata samlas i en cell för sig, med kommentaren `# Indata` överst. Decimaltecknet är en punkt:
+`9,81` läser Python som två tal, 9 och 81, och felet märks inte förrän talet används längre
+ned.
+
+# Vektorer och riktningar
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0012&t=270s", "04:30")
+```
+
+Nästa cell, `# Vektorer till punkter`, innehåller ortsvektorerna. Bara balken behöver några:
+vektorn från A till B och vektorn från A till mittpunkten M.
+
+| På tavlan | I Marimo |
+|:-------------------------------------|:-------------------------------------------------------------|
+| $\boldsymbol{r}_{AB} = \begin{bmatrix}L\\ 0\\ 0\end{bmatrix}$ | `rr_AB = sp.Matrix([L, 0, 0])` |
+| $\boldsymbol{r}_{AM} = \dfrac{\boldsymbol{r}_{AB}}{2}$ | `rr_AM = rr_AB/2` |
+
+## Riktningar
+
+Riktningarna har en egen cell, `# Riktningar från enhetscirkeln`. Vinklarna står kvar som
+skillnad och summa, precis som på tavlan, och `sp.rad` omvandlar dem till radianer.
+
+| På tavlan | I Marimo |
+|:-------------------------------------|:-------------------------------------------------------------|
+| $180^\circ - 45^\circ$ | `v_B = sp.rad(180-45)` |
+| $180^\circ + 60^\circ$ | `v_D = sp.rad(180+60)` |
+| $\boldsymbol{e}_{BC} = \begin{bmatrix}\cos(180^\circ - 45^\circ)\\ \sin(180^\circ - 45^\circ)\\ 0\end{bmatrix}$ | `ee_BC = sp.Matrix([sp.cos(v_B), sp.sin(v_B), 0])` |
+| $\boldsymbol{e}_{CB} = -\boldsymbol{e}_{BC}$ | `ee_CB = -ee_BC` |
+| $\boldsymbol{e}_{CD} = \begin{bmatrix}\cos(180^\circ + 60^\circ)\\ \sin(180^\circ + 60^\circ)\\ 0\end{bmatrix}$ | `ee_CD = sp.Matrix([sp.cos(v_D), sp.sin(v_D), 0])` |
+
+Kör cellen innan du fortsätter. Den visar inget resultat; att inget felmeddelande dyker upp är
+beskedet att den gick igenom.
+
+# Obekanta och kraftvektorer
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0012&t=520s", "08:40")
+```
+
+Cellen `# Kraftvektorer` börjar med de sex obekanta. `sp.symbols` skapar dem, och med
+`real=True` vet SymPy att de är reella. Samma lista behövs igen i den sista cellen; kopiera den
+dit i stället för att skriva den en gång till.
+
+$$
+S,\ T,\ R_{Ax},\ R_{Ay},\ R_{Cx},\ R_{Cy}
+$$
+
+```python
+S, T, R_Ax, R_Ay, R_Cx, R_Cy = sp.symbols("S, T, R_Ax, R_Ay, R_Cx, R_Cy", real=True)
+```
+
+Därefter kommer kraftvektorerna, kropp för kropp i tavlans ordning. Kraftvektorer skrivs med
+versal, två gånger: $\boldsymbol{S}$ blir `SS`.
+
+## Kropp 1: lasten
+
+| På tavlan | I Marimo |
+|:-------------------------------------|:-------------------------------------------------------------|
+| $\boldsymbol{S} = \begin{bmatrix}0\\ S\\ 0\end{bmatrix}$ | `SS = sp.Matrix([0, S, 0])` |
+| $\boldsymbol{W} = m g \begin{bmatrix}0\\ -1\\ 0\end{bmatrix}$ | `WW = m*g * sp.Matrix([0, -1, 0])` |
+
+## Kropp 2: balken
+
+| På tavlan | I Marimo |
+|:-------------------------------------|:-------------------------------------------------------------|
+| $\boldsymbol{R}_A = \begin{bmatrix}R_{Ax}\\ R_{Ay}\\ 0\end{bmatrix}$ | `RR_A = sp.Matrix([R_Ax, R_Ay, 0])` |
+| $\boldsymbol{T}_{BC} = T\,\boldsymbol{e}_{BC}$ | `TT_BC = T*ee_BC` |
+| $\boldsymbol{G} = m_b g \begin{bmatrix}0\\ -1\\ 0\end{bmatrix}$ | `GG = m_b*g * sp.Matrix([0, -1, 0])` |
+
+$-\boldsymbol{S}$ får ingen egen rad. Vektorn finns redan som `SS`, och minustecknet sätts
+direkt i ekvationen.
+
+## Kropp 3: blocket
+
+| På tavlan | I Marimo |
+|:-------------------------------------|:-------------------------------------------------------------|
+| $\boldsymbol{T}_{CB} = T\,\boldsymbol{e}_{CB}$ | `TT_CB = T*ee_CB` |
+| $\boldsymbol{T}_{CD} = T\,\boldsymbol{e}_{CD}$ | `TT_CD = T*ee_CD` |
+| $\boldsymbol{R}_C = \begin{bmatrix}R_{Cx}\\ R_{Cy}\\ 0\end{bmatrix}$ | `RR_C = sp.Matrix([R_Cx, R_Cy, 0])` |
+
+# Jämviktsekvationerna
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0012&t=740s", "12:20")
+```
+
+Cellen `# Jämvikt` har en `sp.Eq` för varje jämviktsekvation från tavlan; notera det stora E:et.
+Namnen följer tavlan: `eqn_F2` är kraftjämvikten för kropp 2 och `eqn_M2` momentjämvikten för
+samma kropp. Nedan står varje ekvation först och koden under den, som i notebooken.
+
+## Kropp 1
+
+$$
+\boldsymbol{S} + \boldsymbol{W} = \boldsymbol{0}
+$$
+
+```python
+eqn_F1 = sp.Eq(SS+WW, sp.Matrix([0,0,0]))
+```
+
+## Kropp 2
+
+$$
+\boldsymbol{R}_A + \boldsymbol{T}_{BC} + (-\boldsymbol{S}) + \boldsymbol{G} = \boldsymbol{0}
+$$
+
+```python
+eqn_F2 = sp.Eq(RR_A+TT_BC+(-SS)+GG, sp.Matrix([0,0,0]))
+```
+
+$$
+(M_A)\qquad
+\boldsymbol{r}_{AB} \times \boldsymbol{T}_{BC} + \boldsymbol{r}_{AB} \times (-\boldsymbol{S})
++ \boldsymbol{r}_{AM} \times \boldsymbol{G} = \boldsymbol{0}
+$$
+
+```python
+eqn_M2 = sp.Eq(rr_AB.cross(TT_BC)+rr_AB.cross(-SS)+rr_AM.cross(GG), sp.Matrix([0,0,0]))
+```
+
+::: {.callout-warning title="Minustecknet behövs i båda ekvationerna"}
+På balken verkar lastens rep med $-\boldsymbol{S}$, eftersom snittet redan användes i kropp 1.
+Tecknet ska alltså finnas både i `eqn_F2` och i `eqn_M2`. Saknas det i den ena blir lösningen
+fel, utan att något felmeddelande visas.
+:::
+
+## Kropp 3
+
+$$
+\boldsymbol{T}_{CB} + \boldsymbol{T}_{CD} + \boldsymbol{R}_C = \boldsymbol{0}
+$$
+
+```python
+eqn_F3 = sp.Eq(TT_CB+TT_CD+RR_C, sp.Matrix([0,0,0]))
+```
+
+## Så ser momentekvationen ut
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0012&t=940s", "15:40")
+```
+
+Skriv `eqn_M2` ensamt i en cell, så visar Marimo ekvationen:
+
+$$
+\begin{bmatrix} 0\\ 0\\ -2.0 S + 1.0 \sqrt{2} T - 196.2 \end{bmatrix}
+= \begin{bmatrix}0\\ 0\\ 0\end{bmatrix}
+$$
+
+Varje rad i vektorekvationen är en skalär ekvation. Momenten i planet är alla riktade längs z,
+så de två första raderna säger bara $0 = 0$, och den tredje är momentekvationen från tavlan.
+Talet 2.0 är längden $L$, och $\frac{\sqrt{2}}{2} \cdot 2.0$ har blivit $1.0\sqrt{2}$. För
+kraftekvationerna gäller det omvända: där är z-raden $0 = 0$.
+
+# Lös och kontrollera
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0012&t=1050s", "17:30")
+```
+
+Den sista cellen lägger ekvationerna i en lista och de obekanta i en annan, och `sp.solve` löser
+systemet. De obekanta är desamma som på `sp.symbols`-raden.
+
+```python
+# Lös!
+equations = [eqn_F1, eqn_F2, eqn_M2, eqn_F3]
+variables = [S, T, R_Ax, R_Ay, R_Cx, R_Cy]
+
+sol = sp.solve(equations, variables)
+sol
+```
+
+Det går på en bråkdel av en sekund, eftersom det bara finns tal och $\sqrt{2}$ i ekvationerna.
+`sol` sist i cellen visar lösningen:
+
+```text
+R_Ax: 1569.6
+R_Ay: 98.1
+R_Cx: -459.725196249595
+R_Cy: 3491.95955013624
+S: 1471.5
+T: 2219.74960750081
+```
+
+Samma värden som på tavlan, med fler decimaler.
+
+## Kontrollen
+
+```{=typst}
+#video("https://www.youtube.com/watch?v=EXAMPLE0012&t=1215s", "20:15")
+```
+
+`sol` är en ordbok, så `sol[R_Ay]` ger värdet för en enda obekant. Kontrollen från tavlan, att
+leden bär halva balken, går då att upprepa i koden. En Marimo-cell visar bara sitt sista
+uttryck, och därför får varje kontroll en egen cell.
+
+| På tavlan | I Marimo | Marimo visar |
+|:------------------------|:----------------------------------|:---------------------------------------|
+| $R_{Ay}$ | `sol[R_Ay]` | 98.1 |
+| $m_b g / 2$ | `m_b*g/2` | 98.10000000000001 |
+
+Det är samma tal. Det sista är ett flyttal, som avrundas i sista decimalen.
+
+::: {.callout-warning title="Vanliga fel"}
+- **Decimalkomma.** `g = 9,81` ger Python ett par av heltalen 9 och 81, inte ett decimaltal.
+- **Vinkeln i grader.** `sp.cos(45)` tolkas som 45 radianer. Omvandla med `sp.rad`, som
+  notebooken gör i `v_B = sp.rad(180-45)`.
+- **Ett tappat minustecken** på en kraft vars snitt redan har använts, här `-SS`.
+- **Kryssprodukten skriven som `*`.** Två kolumnvektorer kan inte multipliceras med `*`; Python
+  stoppar med ett felmeddelande.
+- **Ett namn som definieras i två celler.** Marimo tillåter bara en definition per variabel och
+  markerar annars båda cellerna med ett fel.
+:::
+
+::: {.callout-tip title="Att ta med sig"}
+Koden följer tavlan uppifrån och ned, cell för cell: först indata, sedan geometrin, de obekanta,
+krafterna, jämvikten och lösningen. Kör cellerna allteftersom; ett stavfel är lättast att hitta
+direkt efter att det skrevs.
+:::

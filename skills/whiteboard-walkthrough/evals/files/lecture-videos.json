@@ -1,0 +1,38 @@
+{
+  "schema": "lecture-videos/1",
+  "course": "Statik",
+  "language": "sv",
+  "playlist": "PLEXAMPLE0000000000000000000000001",
+  "canvas_dir": "Canvas",
+  "slides_dir": "1. Föreläsningar",
+  "videos": [
+    {
+      "recording": "D:/Inspelningar/2026-09-15 10-15-07.mkv",
+      "recorded": "2026-09-15T10:15:07",
+      "kind": "Räkneexempel",
+      "title": "Statik - Räkneexempel - Jämvikt: vägglyft med block",
+      "description": "Vi bestämmer repkraften och reaktionskrafterna i en vägglyft: en balk ledad i väggen, ett rep över ett block till en vinsch och en last i balkens ände. Tre kroppar friläggs en i taget.\n\nInnehåll:\n00:00 Inledning\n01:05 Repetition: samma kraft på båda sidor om ett block\n04:40 Uppgiften och antagandena\n07:30 Riktningar från enhetscirkeln\n10:15 Friläggning av lasten och balken\n17:05 Friläggning av blocket\n20:30 Sex obekanta, sex ekvationer\n22:10 Jämvikt för lasten och balken\n29:45 Jämvikt för blocket\n33:20 Kontroll av riktningen\n36:10 Är resultatet rimligt?\n\nInspelad 2026-09-15.",
+      "page": "Canvas/Statik/räkneövningar.qmd",
+      "slides": [],
+      "status": "uploaded",
+      "video_id": "EXAMPLE0011",
+      "url": "https://www.youtube.com/watch?v=EXAMPLE0011",
+      "uploaded": "2026-09-15T17:05:12",
+      "playlist_item": "PLIEXAMPLE0011"
+    },
+    {
+      "recording": "D:/Inspelningar/2026-09-15 11-20-33.mkv",
+      "recorded": "2026-09-15T11:20:33",
+      "kind": "Räkneexempel",
+      "title": "Statik - Räkneexempel - Jämvikt i Python: vägglyft med block",
+      "description": "Samma vägglyft som på tavlan, nu i en Marimo-notebook: indata, vektorer, kraftvektorer, jämviktsekvationerna som sp.Eq och lösningen med sp.solve.\n\nInnehåll:\n00:00 Ny notebook\n02:10 Indata\n04:30 Vektorer och riktningar\n08:40 Obekanta och kraftvektorer\n12:20 Jämviktsekvationerna\n15:40 Så ser momentekvationen ut\n17:30 Lös\n20:15 Kontroll\n\nInspelad 2026-09-15.",
+      "page": "Canvas/Statik/räkneövningar.qmd",
+      "slides": [],
+      "status": "uploaded",
+      "video_id": "EXAMPLE0012",
+      "url": "https://www.youtube.com/watch?v=EXAMPLE0012",
+      "uploaded": "2026-09-15T17:09:40",
+      "playlist_item": "PLIEXAMPLE0012"
+    }
+  ]
+}

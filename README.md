@@ -14,6 +14,7 @@ principles, the toolkit's design docs and shared code.
 |---|---|---|
 | [course-quiz](skills/course-quiz/) | Turns lecture transcripts and course compendia into Canvas quizzes: practice quizzes, exams, practice exams and re-exams. The teacher reviews each lecture's key points once and composes every quiz from them; the skill writes the questions, with distractors that are real misconceptions, and validates them. | 1.0.0: tested in trial runs, not yet used for a live course |
 | [lecture-videos](skills/lecture-videos/) | Publishes recorded lectures: suggests each video's title, description and chapters from its transcript, uploads the recordings as unlisted videos into the course's YouTube playlist, and adds the video and slide links to the module's Canvas page. | 0.1.0: tested offline, not yet run against a real channel |
+| [whiteboard-walkthrough](skills/whiteboard-walkthrough/) | Turns a worked example solved on the whiteboard during a recording into a PDF walkthrough that follows the board step by step: typeset mathematics, redrawn figures, the teacher's spoken explanations, and a video link at every section. When the example was also programmed in a notebook, a companion PDF maps the board to the code line by line. The PDFs look like LaTeX; the skill links them on the course's schedule page. | 0.1.0: tested on an invented example, not yet used for a live course |
 | [assignment-writer](skills/assignment-writer/) | Project descriptions and other assignments. | planned |
 | [course-development](skills/course-development/) | The teacher's improvement ideas together with the students' course evaluation, turned into concrete changes for the next run. | planned |
 | [compendium-companion](skills/compendium-companion/) | Writing and developing the teacher's own course compendia. | planned |
@@ -177,7 +178,7 @@ TeachSkills/
 ├── README.md  CLAUDE.md  CHANGELOG.md
 ├── install.ps1  install.sh      install or update the skills; write local-config.json
 ├── docs/                        the design of the toolkit as a whole
-├── shared/                      code several skills use (copied in at install)
+├── shared/                      code several skills use (copied in at install): cqs_pages.py
 └── skills/                      one self-contained folder per skill
     ├── course-quiz/
     │   ├── README.md            what the skill does, for people
@@ -187,6 +188,7 @@ TeachSkills/
     │   ├── reference/  examples/  scripts/  feedback/
     │   └── evals/               trial requests (not installed)
     ├── lecture-videos/          the same layout
+    ├── whiteboard-walkthrough/  the same layout, plus fonts/ (the code font) and shared.txt
     ├── assignment-writer/       planned (README only)
     ├── course-development/      planned (README only)
     └── compendium-companion/    planned (README only)
