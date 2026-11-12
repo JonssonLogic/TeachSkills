@@ -19,6 +19,9 @@ keeps its own changelog in its folder, e.g.
   PDFs that whiteboard-walkthrough's example writes when run in place are not.
 - `.gitattributes`: `.otf` fonts are binary (whiteboard-walkthrough ships one).
 - `README.md` and `docs/toolkit-design.md`: whiteboard-walkthrough specified, then built.
+- Installers: a skill installed for the first time takes the private folder recorded by the
+  TeachSkills skills already installed. Before, a new skill installed alone (`-Skill`, or a name
+  to `install.sh`) fell back to `~/.claude/teachskills`, away from the teacher's files.
 
 ## 2026-11-02
 

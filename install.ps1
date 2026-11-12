@@ -20,7 +20,7 @@
 
 .PARAMETER PrivateDir
     Your private folder for preferences and feedback logs. Default: the folder recorded at
-    the last install, else ~\.claude\teachskills. A Dropbox folder gives you a backup and
+    the last install of any TeachSkills skill, else ~\.claude\teachskills. A Dropbox folder gives you a backup and
     the same files on every computer.
 
 .PARAMETER SkillsDir
@@ -165,8 +165,14 @@ if ($Skill) {
 
 $SkillsDir = Resolve-FullPath $SkillsDir
 if (-not $PrivateDir) {
-    foreach ($s in $ready) {
-        $cfg = Read-Config (Join-Path (Join-Path $SkillsDir $s.Name) 'local-config.json')
+    # the folder recorded at the last install: the skills being installed first, then any other
+    # TeachSkills skill already installed, so that a new skill shares their private folder
+    $names = @($ready | ForEach-Object { $_.Name })
+    if (Test-Path -LiteralPath $SkillsDir) {
+        $names += @(Get-ChildItem -LiteralPath $SkillsDir -Directory | ForEach-Object { $_.Name })
+    }
+    foreach ($name in $names) {
+        $cfg = Read-Config (Join-Path (Join-Path $SkillsDir $name) 'local-config.json')
         if ($cfg -and $cfg.installed_by -eq $marker -and $cfg.private_dir) {
             $PrivateDir = $cfg.private_dir
             break

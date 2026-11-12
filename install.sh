@@ -16,7 +16,8 @@
 # Nothing is written into the repository. Run it again after every update of the repository.
 #
 #   --private-dir DIR  your private folder for preferences and feedback logs. Default: the
-#                      folder recorded at the last install, else ~/.claude/teachskills.
+#                      folder recorded at the last install of any TeachSkills skill, else
+#                      ~/.claude/teachskills.
 #   --skills-dir DIR   where Claude Code looks for personal skills. Default: ~/.claude/skills.
 #   --force            replace an installed skill of the same name that was not installed
 #                      from TeachSkills.
@@ -138,9 +139,14 @@ fi
 
 skills_dir="$(absolute "$skills_dir")"
 if [ -z "$private_dir" ]; then
-  for name in ${ready[@]+"${ready[@]}"}; do
-    if is_ours "$skills_dir/$name"; then
-      private_dir="$(posix "$(json_get "$skills_dir/$name/local-config.json" private_dir)")"
+  # the folder recorded at the last install: the skills being installed first, then any other
+  # TeachSkills skill already installed, so that a new skill shares their private folder
+  candidates=()
+  for name in ${ready[@]+"${ready[@]}"}; do candidates+=("$skills_dir/$name"); done
+  for dir in "$skills_dir"/*/; do [ -d "$dir" ] && candidates+=("${dir%/}"); done
+  for dir in ${candidates[@]+"${candidates[@]}"}; do
+    if is_ours "$dir"; then
+      private_dir="$(posix "$(json_get "$dir/local-config.json" private_dir)")"
       [ -n "$private_dir" ] && break
     fi
   done
