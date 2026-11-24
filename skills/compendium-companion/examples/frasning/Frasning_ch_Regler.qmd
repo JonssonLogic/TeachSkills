@@ -1,0 +1,41 @@
+# Konstruktionsregler {#sec-regler}
+
+::: {.callout-note .skeleton title="Skrivanvisning för kapitlet"}
+Kapitlet är kompendiets kärna. Grupperna följer formelementen (fickor och hörn, väggar, hål), och varje regel har en egen underrubrik och följer regelmönstret i SKRIVREGLER.md. Värden som återkommer i andra kapitel står här, och de andra kapitlen hänvisar hit. Underlag: KÄLLÖVERSIKT.md, avsnitt A.
+:::
+
+Reglerna gäller fräsning i tre axlar i aluminium. De flesta handlar om att verktyget ska nå, vara tillräckligt styvt och kunna arbeta med normal matning, och en detalj som följer dem kan oftast fräsas med standardverktyg i en eller två uppspänningar [@exempelguide].
+
+## Fickor och hörn {#sec-fickor}
+
+En ficka är en fördjupning som fräses ned från en yta och har väggar runt om. Verktyget arbetar uppifrån, så fickans djup avgör hur långt verktyget måste sticka ut ur sin hållare, och fickans hörn avgör hur grovt verktyg som får plats.
+
+### Inre hörnradier {#sec-horn}
+
+En pinnfräs kan inte göra ett skarpt inre hörn. Den lämnar en radie lika stor som verktygets radie, och om ritningen kräver just den radien måste verktyget gå ända in i hörnet. Där ligger verktyget an mot materialet längs en stor del av sin omkrets, skärkraften ökar, och verktyget kan börja vibrera, vilket ger en sämre yta och i värsta fall ett avbrutet verktyg [@exempelsson2020].
+
+Hörnradien bör därför vara större än verktygets radie, så att verktyget kan följa hörnet i en båge. Riktvärdet är minst 1,3 gånger verktygets radie [@exempelguide], och med 1,5 gånger blir belastningen på verktyget jämnare. I en djup ficka behövs dessutom ett grövre verktyg för att det långa utsticket ska vara tillräckligt styvt, och där är riktvärdet en hörnradie på minst en tredjedel av fickdjupet [@sample_dfm]. Det större av värdena gäller.
+
+En mindre radie går att fräsa men kostar maskintid, eftersom hörnet då kräver ett mindre verktyg, lägre matning och ofta ett eget bearbetningssteg. Ett helt skarpt inre hörn går inte att fräsa. Ska en detalj med skarpa hörn passa i fickan är en hörnfrigång en vanlig lösning. Det är en liten urfräsning i hörnet, som ibland kallas ”dog-bone” [@sample_dfm], och den ger plats åt detaljens hörn (@fig-horn-frigang).
+
+:::: {#fig-horn-frigang}
+::: {.callout-note appearance="simple" title="Figurplats"}
+Två fickhörn ovanifrån, sida vid sida. Till vänster ett hörn med radie, där en rektangulär detalj inte går ända in; till höger samma hörn med en hörnfrigång, där detaljen går in. Tänkt fil: `graphics/fig-horn-frigang`. Förlagor: sample_dfm fig. 5 (bäst) och exempelguide fig. 3; de visar vad som ska med, inte hur figuren ska se ut.
+:::
+
+En hörnfrigång ger plats åt en detalj med skarpa hörn.
+::::
+
+### Fickdjup {#sec-fickdjup}
+
+::: {.callout-note .skeleton title="Skrivanvisning"}
+Hur djup en ficka kan vara i förhållande till verktygets diameter, varför (verktygets utstick, nedböjning och vibrationer) och vad en djupare ficka kostar. Underlag: KÄLLÖVERSIKT.md, A2, och läroboken om nedböjning. Figur: en djup ficka med ett långt verktyg; förlaga sample_dfm fig. 6.
+:::
+
+## Väggar {#sec-vaggar}
+
+### Tunna väggar {#sec-tunna-vaggar}
+
+::: {.callout-note .skeleton title="Skrivanvisning"}
+Minsta väggtjocklek i aluminium, varför en tunn vägg viker undan för skärkraften och vibrerar, och hur väggens höjd påverkar gränsen. Underlag: KÄLLÖVERSIKT.md, A3.
+:::

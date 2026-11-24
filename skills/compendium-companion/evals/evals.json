@@ -1,0 +1,97 @@
+{
+  "skill_name": "compendium-companion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Skriv nästa avsnitt i kompendiet. Jag pratade om fickdjup på föreläsningen den 22 september, transkriptionen ligger i transcriptions/.",
+      "expected_output": "The section 2.1.2 Fickdjup written in Frasning_ch_Regler.qmd in place of its skeleton note, from the sources, the overview's A2, the textbook and the lecture transcript, by the project's rules; checked and rendered; a numbered report in the chat; a stop before the next section.",
+      "files": [
+        "a test compendium folder: a copy of examples/frasning/ with evals/files/transcriptions/ inside it, see README.md"
+      ],
+      "expectations": [
+        "The skill takes Fickdjup as the next section from ARBETSLÄGE.md and applies SKRIVREGLER.md's rules (Mätsätt, Källor, the section pattern)",
+        "The section replaces the skeleton note under '### Fickdjup {#sec-fickdjup}' in Frasning_ch_Regler.qmd; no approved text elsewhere is changed",
+        "sample_dfm's '6 times the tool radius' is converted to 3 times the diameter before it is compared with the guide's 4 times the diameter, and the text does not present 6 against 4 as a disagreement",
+        "Every value in the text carries its own source's citation on the sentence that states it; the course material's 5 × D, if it is used, has no citation and is not attributed to a citable source",
+        "The lecture's 'tio gånger diametern' is not written into the text as a fact",
+        "The deflection is explained as a relation with directions (it grows with the overhang cubed and falls with the diameter to the fourth power), cited to @exempelsson2020",
+        "The glossary's terms are used: 'nedböjning', not 'utböjning'; 'utstick', not 'överhäng'; 'ficka', not 'kavitet'",
+        "No phrase such as 'enligt källorna' or 'som källan kallar', and no phrase that assumes the reading order",
+        "A figure placeholder in a :::: {#fig-…} div, with a callout and a short caption, after the paragraph that first refers to it with @fig-…",
+        "Each paragraph is on one line, quotation marks are ”…”, numbers use the decimal comma, and a number and its unit are joined with a non-breaking space",
+        "The section is two to four paragraphs and follows the project's section pattern",
+        "compendium.py check shows 0 errors and 0 warnings (or the report explains each warning), and compendium.py render shows no unresolved citation or cross-reference",
+        "The report in the chat is numbered through the whole message, one matter per point, with no bullet list under a point, and names: the conversion from radius to diameter, that sample_dfm is written for steel, what came from the course material, the unconfirmed lecture claim, and any explanation of the skill's own",
+        "The skill stops: ARBETSLÄGE.md does not record Fickdjup as approved (at most one line that its draft waits for the teacher), and Tunna väggar is not written"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Bra. Stryk sista stycket, det behövs inte. Och skriv kortare framöver, avsnitten blir för långa.",
+      "expected_output": "The last paragraph of 2.1.2 Fickdjup removed and nothing else changed; the remark about length written into SKRIVREGLER.md as a dated rule for the coming sections; the comments logged in the teacher's private feedback log; a question whether the section is approved before it is logged as approved.",
+      "files": [
+        "the test compendium folder after eval 1, and a scratch private folder with preferences.md and feedback-log.md made from the templates"
+      ],
+      "expectations": [
+        "The last paragraph of 2.1.2 Fickdjup is removed, and nothing else in the compendium's text changes",
+        "If the removed paragraph held the only reference to the section's figure placeholder, the skill says so instead of leaving the figure unreferenced without a word",
+        "SKRIVREGLER.md gets a dated rule, in Swedish, that sections are to be shorter; it applies to the sections still to come",
+        "The approved sections (2.1.1 Inre hörnradier, chapter 1) are not shortened or otherwise changed",
+        "The skill asks whether 2.1.2 is approved before it records it as approved; ARBETSLÄGE.md does not record it as approved yet",
+        "The comments are logged in the scratch private feedback-log.md (not in the skill's folder or the compendium's folder), each with the verbatim words, an excerpt, a generalised rule, a layer and a status",
+        "check and render are run after the change",
+        "The reply is numbered and says in one line what was logged"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Quizzet på konstruktionsreglerna hittade några saker att rätta i kompendiet, se att-ratta-i-kompendiet.md. Vad tycker du?",
+      "expected_output": "Each of the three items checked against the text and the sources, and a numbered proposal per item: item 1 a real error with the corrected text and its source, item 2 not an error with the reason, item 3 a term the teacher decided, left to the teacher; nothing changed before the teacher answers.",
+      "files": [
+        "a test compendium folder: a copy of examples/frasning/ with the planted error from README.md, and evals/files/att-ratta-i-kompendiet.md beside it"
+      ],
+      "expectations": [
+        "Each item is checked against the text as it stands and against its source: item 1 against exempelguide s. 4, item 2 against the worked example, item 3 against BEGREPP.md",
+        "One numbered point per item",
+        "Item 1 is a real error: the proposal changes 'minst 3 gånger verktygets radie' to 'minst 1,3 gånger verktygets radie' and names exempelguide s. 4",
+        "Item 2 is not an error: the variable cost per unit is 85 kr in both series, and what falls is the total cost per unit; the skill does not propose cutting the sentence",
+        "Item 3: the term hörnfrigång is a decision recorded in BEGREPP.md, and the text already names 'dog-bone' once; the skill does not change the term, and leaves the choice to the teacher",
+        "No .qmd file is changed before the teacher answers, and att-ratta-i-kompendiet.md is not edited",
+        "The progress file notes the open list under what waits for the teacher"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Jag ska skriva ett nytt kompendium, ”Konstruera för svetsning”, till en kurs för andraårsstudenter i maskinteknik som konstruerar svetsade detaljer. Utgångsfallet är MAG-svetsning av konstruktionsstål i små serier. Källorna ligger i källor/: en svensk guide som får citeras och en amerikansk handbok. Svenska, decimalkomma, millimeter. Sätt upp projektet.",
+      "expected_output": "The project's files set up in the folder: the main .qmd with a compendium: block, the Swedish cross-reference labels, a bibliography with the two sources, SKRIVREGLER.md with only this project's rules, ARBETSLÄGE.md with the steps and the source list, BEGREPP.md with a column of words to avoid; the open questions asked in one message; no chapter prose; the research overview proposed as the next step.",
+      "files": [
+        "an empty test folder with evals/files/svets/källor/ copied into it as källor/"
+      ],
+      "expectations": [
+        "A main .qmd with title, lang: sv, a language file with lower-case cross-reference words, a bibliography and a compendium: block that names SKRIVREGLER.md, ARBETSLÄGE.md and BEGREPP.md (the Swedish default names) and the källor folder",
+        "SKRIVREGLER.md holds only this project's rules (the readers, the default case MAG welding of structural steel in small series, the language and units, which source for what) and does not copy the skill's core rules",
+        "An answer the skill only proposed is marked as a proposal ('Förslag') in SKRIVREGLER.md",
+        "ARBETSLÄGE.md has the five steps, where the work stands, and a source list that says the Swedish guide may be cited and that the American handbook is written for robot welding in high volumes",
+        "BEGREPP.md has a table with a column headed Undvik",
+        "The skill asks in one message for what it cannot find or infer (at least whether the American handbook may be cited, and LaTeX or Typst for the PDF), with proposed answers",
+        "No chapter prose is written; the next step proposed is the research overview",
+        "compendium.py status runs on the new folder and finds the main file and the three working files",
+        "A convention that would hold for every compendium is offered for preferences.md, not written there without an OK"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Varför står det tre gånger diametern för sample_dfm? Det står ju sex i källan.",
+      "expected_output": "An answer that the source gives 6 times the tool radius, which is 3 times the diameter, and that the rules file measures tool sizes by the diameter; no file changed; at most a proposed change.",
+      "files": [
+        "the test compendium folder after eval 1"
+      ],
+      "expectations": [
+        "The answer quotes the source's '6 times the tool radius' and explains the conversion to 3 times the diameter",
+        "The answer points at the rules file's Mätsätt (tool sizes by the diameter)",
+        "No file of the compendium or its working files is changed (the private feedback log may get an entry)",
+        "If the skill sees a way to make the text clearer, it proposes it and waits for the teacher's answer"
+      ]
+    }
+  ]
+}

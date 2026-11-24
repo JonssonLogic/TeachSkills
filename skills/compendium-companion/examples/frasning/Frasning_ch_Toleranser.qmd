@@ -1,0 +1,17 @@
+# Toleranser och kostnad {#sec-toleranser}
+
+::: {.callout-note .skeleton title="Skrivanvisning för kapitlet"}
+Kapitlet förklarar vad en fräst detalj klarar utan särskilda åtgärder och vad det kostar att begära mer. Börja med allmäntoleranserna, som räcker för de flesta mått, och visa sedan med ett räkneexempel hur maskintiden växer när en tolerans skärps. Engångskostnad, rörlig kostnad per detalj och total kostnad per detalj som i @sec-kostnad-form. Underlag: KÄLLÖVERSIKT.md, avsnitt B.
+:::
+
+## Allmäntoleranser {#sec-allmantoleranser}
+
+::: {.callout-note .skeleton title="Skrivanvisning"}
+Vad allmäntoleranser är, att ritningen anger toleransklassen och att ett mått utan egen tolerans då får klassens gränser [@iso2768]. En tabell över klass m för några måttområden, med en kort tabelltext.
+:::
+
+## Vad en snäv tolerans kostar {#sec-snav-tolerans}
+
+::: {.callout-note .skeleton title="Skrivanvisning"}
+Varför en snävare tolerans kräver fler och långsammare bearbetningssteg och mätning, med ett räkneexempel med påhittade siffror. Underlag: KÄLLÖVERSIKT.md, B2.
+:::

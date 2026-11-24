@@ -1,0 +1,40 @@
+---
+title: "Konstruktion för fräsning"
+subtitle: "Ett exempelkompendium"
+author: "Kim Exempel"
+lang: sv
+language: sv-etiketter.yml
+toc: true
+number-sections: true
+crossref:
+  chapters: true
+bibliography: referenser.bib
+format:
+  html:
+    default-image-extension: svg
+  pdf:
+    papersize: a4
+    fig-pos: 'H'
+    default-image-extension: pdf
+compendium:
+  rules: SKRIVREGLER.md
+  progress: ARBETSLÄGE.md
+  glossary: BEGREPP.md
+  overview: KÄLLÖVERSIKT.md
+  sources: källor
+  graphics: graphics
+  review: granskning
+  one_line_paragraphs: true
+  quote_marks: "”…”"
+---
+
+{{< include Frasning_ch_Inledning.qmd >}}
+
+{{< include Frasning_ch_Regler.qmd >}}
+
+{{< include Frasning_ch_Toleranser.qmd >}}
+
+# Referenser {.unnumbered}
+
+::: {#refs}
+:::

@@ -4,6 +4,23 @@ Changes to the repository as a whole: structure, installers, shared code and doc
 keeps its own changelog in its folder, e.g.
 [skills/course-quiz/CHANGELOG.md](skills/course-quiz/CHANGELOG.md).
 
+## 2026-11-24
+
+- New skill: compendium-companion 0.1.0 (sources → a Quarto compendium written section by section,
+  with the teacher approving each; the project's working files named in the main file's
+  `compendium:` block; a script for the checks, the render and the PDF's line breaks).
+- `README.md`: the skill's row, the layout, and the roadmap (the compendium companion is done; the
+  figure library is now item 3). `docs/toolkit-design.md`: where compendium writing lives, and why
+  source conversion and figure drawing are not part of it.
+
+## 2026-11-13
+
+- compendium-companion (planned): a `DESIGN.md` with the decisions and lessons so far from writing a
+  compendium with a teacher, section by section: the workflow and its three working files, sources
+  and citations, writing for the reader, language, terminology, figures and cross-references, the
+  teacher's own conventions, and candidate checks for a script. The skill's README points to it, and
+  the repository layout in `README.md` says so.
+
 ## 2026-11-12
 
 - New skill: whiteboard-walkthrough 0.1.0 (a worked example solved on the whiteboard while

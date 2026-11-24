@@ -1,0 +1,8 @@
+# Hänvisningar mitt i en mening ska ha gemen: "se figur 2.1", inte "se Figur 2.1". Quartos
+# svenska språkfil har versal. Börjar meningen med hänvisningen, skriv @Fig-… så blir det versal.
+crossref-fig-prefix: "figur"
+crossref-tbl-prefix: "tabell"
+crossref-sec-prefix: "avsnitt"
+crossref-ch-prefix: "kapitel"
+crossref-eq-prefix: "ekvation"
+crossref-apx-prefix: "bilaga"

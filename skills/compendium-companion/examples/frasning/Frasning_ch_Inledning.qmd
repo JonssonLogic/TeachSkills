@@ -1,0 +1,41 @@
+# Inledning {#sec-inledning}
+
+Den som konstruerar en fräsad detalj bestämmer till stor del vad den kostar att tillverka. Formen avgör vilka verktyg som behövs, hur länge maskinen arbetar och hur många gånger detaljen måste spännas fast på nytt [@exempelguide]. Reglerna i kompendiet gäller fräsning i tre axlar i aluminium, i små och medelstora serier.
+
+## Varför formen styr kostnaden {#sec-kostnad-form}
+
+Kostnaden för en fräsad detalj har två delar. Engångskostnaden betalas en gång per order och omfattar programmeringen, fixturen som håller detaljen och provbearbetningen av den första detaljen. Den rörliga kostnaden per detalj betalas för varje detalj och består främst av maskintid, som växer med den volym som fräses bort och med antalet verktygsbyten [@exempelguide]. Den totala kostnaden per detalj, $k$, blir engångskostnaden $K$ fördelad på seriens $n$ detaljer plus den rörliga kostnaden per detalj, $k_\mathrm{r}$:
+
+$$
+k = \frac{K}{n} + k_\mathrm{r}
+$$ {#eq-kostnad}
+
+Ett räkneexempel med påhittade siffror visar hur mycket seriens storlek betyder. En konsol har engångskostnaden $K = 4\,800$\ kr och den rörliga kostnaden $k_\mathrm{r} = 85$\ kr per detalj. I en serie om 40 detaljer blir den totala kostnaden per detalj
+
+$$
+k = \frac{4\,800}{40} + 85 = 120 + 85 = 205 \text{ kr},
+$$
+
+och i en serie om 400 detaljer
+
+$$
+k = \frac{4\,800}{400} + 85 = 12 + 85 = 97 \text{ kr}.
+$$
+
+Den rörliga kostnaden per detalj är densamma i båda serierna, men engångskostnadens andel krymper när serien växer. En form som kräver en extra uppspänning höjer båda delarna, eftersom fixturen läggs till engångskostnaden och den extra hanteringen till den rörliga kostnaden per detalj.
+
+Formen påverkar kostnaden mest där den ökar maskintiden för varje detalj. Det gäller djupa fickor, som kräver långa verktyg och låg matning, små inre hörnradier, som kräver små verktyg, och ytor som bara går att nå från en annan sida. Gränserna för fickor och hörn står i @sec-fickor.
+
+## Fräsning i korthet {#sec-frasning-i-korthet}
+
+Vid fräsning roterar verktyget medan detaljen sitter fast i maskinen. I en fräsmaskin med tre axlar kan verktyget flyttas i tre riktningar men inte luta, så det når bara ytor som går att komma åt rakt uppifrån, som bottnar och väggar [@exempelsson2020]. En yta på en annan sida kräver att detaljen spänns fast på nytt, och varje ny uppspänning kostar ställtid och kan flytta detaljen något i förhållande till de ytor som redan är frästa [@exempelguide].
+
+Fickor och konturer fräses oftast med en pinnfräs, ett cylindriskt verktyg som skär både med sin mantelyta och med sin ände. Eftersom pinnfräsen är rund lämnar den alltid en radie i ett inre hörn, lika stor som verktygets radie (@fig-pinnfras-horn). Varför hörnet bör ha en större radie än verktyget står i @sec-horn.
+
+:::: {#fig-pinnfras-horn}
+::: {.callout-note appearance="simple" title="Figurplats"}
+En pinnfräs sedd ovanifrån i ett inre hörn av en ficka: verktygets cirkel ligger an mot båda väggarna, och hörnet får verktygets radie. Tänkt fil: `graphics/fig-pinnfras-horn`. Förlagor: exempelguide fig. 2 (bäst, visar verktyget i hörnet ovanifrån) och sample_dfm fig. 4.
+:::
+
+En pinnfräs lämnar verktygets radie i varje inre hörn.
+::::

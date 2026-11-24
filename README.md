@@ -17,7 +17,7 @@ principles, the toolkit's design docs and shared code.
 | [whiteboard-walkthrough](skills/whiteboard-walkthrough/) | Turns a worked example solved on the whiteboard during a recording into a PDF walkthrough that follows the board step by step: typeset mathematics, redrawn figures, the teacher's spoken explanations, and a video link at every section. When the example was also programmed in a notebook, a companion PDF maps the board to the code line by line. The PDFs look like LaTeX; the skill links them on the course's schedule page. | 0.2.0: tested on an invented example and in four evals, not yet used for a live course |
 | [assignment-writer](skills/assignment-writer/) | Project descriptions and other assignments. | planned |
 | [course-development](skills/course-development/) | The teacher's improvement ideas together with the students' course evaluation, turned into concrete changes for the next run. | planned |
-| [compendium-companion](skills/compendium-companion/) | Writing and developing the teacher's own course compendia. | planned |
+| [compendium-companion](skills/compendium-companion/) | Helps write and develop the teacher's own course compendia in Quarto, one section at a time with the teacher approving each: a research overview of the sources, chapter skeletons, drafts that cite the sentence carrying each claim, terms kept to a glossary, corrections from course-quiz's list, the figure pass with the author's own figures, and a final typesetting pass. Working files beside the compendium let any session take over. | 0.1.0: tested on an invented example, in five evals and read-only on a real compendium, not yet used to write a live one |
 
 ## Installing
 
@@ -151,17 +151,16 @@ Ideas for further skills and tools, open-ended:
 1. **Assignment writing**: how to write good project descriptions and other assignments.
 2. **Course development**: the teacher's own improvement ideas together with the students'
    course evaluation, turned into concrete changes for the next run.
-3. **Compendium writing companion**: support for writing and developing the teacher's own
-   course compendia.
-4. **Figures for mechanics, strength of materials and FEM**: Python with pre-made building
+3. **Figures for mechanics, strength of materials and FEM**: Python with pre-made building
    blocks and colour schemes, for consistent, good-looking figures. (Software: its own
    repository.) A first customer: course-quiz's figure candidates.
 
 Also possible, not yet discussed: **oral exam support** (a question bank or assessment support)
 and **exam scheduling**.
 
-Natural links between them: the compendium companion produces the chapters that course-quiz
-reads; the figure tool serves both the compendia and the quizzes; lecture-videos (a skill since
+Natural links between them: compendium-companion (a skill since 2026-11-24) helps write the
+chapters that course-quiz reads, and works through the corrections course-quiz lists for them;
+the figure tool serves both the compendia and the quizzes; lecture-videos (a skill since
 2026-11-02) publishes the recordings that pytranscribe transcribes, with titles and chapters from
 those transcripts.
 
@@ -189,9 +188,9 @@ TeachSkills/
     │   └── evals/               trial requests (not installed)
     ├── lecture-videos/          the same layout
     ├── whiteboard-walkthrough/  the same layout, plus fonts/ (the code font) and shared.txt
+    ├── compendium-companion/    the same layout
     ├── assignment-writer/       planned (README only)
-    ├── course-development/      planned (README only)
-    └── compendium-companion/    planned (README only)
+    └── course-development/      planned (README only)
 ```
 
 Everything that belongs to one skill lives in its folder, so a skill can be read, versioned,
