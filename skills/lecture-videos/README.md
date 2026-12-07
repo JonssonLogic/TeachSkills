@@ -3,11 +3,11 @@
 Publishes recorded lectures: each recording becomes an unlisted YouTube video in the course's
 playlist, with a title and a short description with chapters written from its transcript, and a
 link on the module's Canvas page next to its slides. One of the [TeachSkills](../../README.md)
-skills.
+skills, written with AI ([how](../../README.md#made-with-ai)).
 
-**Status:** 0.1.0 ([CHANGELOG.md](CHANGELOG.md)). The scripts are tested offline, against a
-simulated YouTube and, for the review page, in a simulated browser; not yet run against a real
-channel.
+**Status:** 0.1.1 ([CHANGELOG.md](CHANGELOG.md)). The scripts are tested offline, against a
+simulated YouTube and, for the review page, in a simulated browser. In use since November 2026,
+publishing the recordings of a live course.
 
 ## What it does
 

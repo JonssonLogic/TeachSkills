@@ -13,6 +13,10 @@ chooses the recordings and approves the texts.
 logic against a simulated YouTube service, and the review page in a simulated browser (jsdom).
 On the teacher's channel the sign-in and `selftest` work; no lecture has been uploaded yet.
 
+**Status (2026-12-07):** in use since November 2026: the recordings of a live course are
+uploaded into its playlist and linked on its Canvas pages. What that use taught is in the
+developer's private feedback log, waiting for the next improvement pass.
+
 ## Decisions
 
 | Topic | Decision |
@@ -111,8 +115,10 @@ On the teacher's channel the sign-in and `selftest` work; no lecture has been up
 - **The `{year}` placeholder** (6 checks with `check` on variants of the example course file):
   titles without the year warn and name it, the recording's year passes, a wrong year warns, an
   unknown placeholder is refused, the core default still passes, and the kind is still checked.
-- **Not yet verified:** a lecture-length upload, a playlist insert, `adopt` and `update` on a real
-  channel, and the sign-in running out after 7 days.
+- **Verified in use (2026-11 to 2026-12):** lecture-length uploads and playlist inserts, for a
+  live course.
+- **Not yet verified:** `adopt` and `update` on a real channel, and the sign-in running out after
+  7 days.
 
 ## Invented examples
 

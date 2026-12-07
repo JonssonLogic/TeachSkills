@@ -19,6 +19,9 @@ example are tested, the script was run read-only on the real compendium, and the
 run once with the skill, with their findings built in (see Verification); the skill itself has not
 yet written a section of a live compendium.
 
+**Status (2026-12-07):** in use since November 2026, writing a live compendium. What that use
+taught is in the developer's private feedback log, waiting for the next improvement pass.
+
 ## Decisions
 
 | Topic | Decision |
@@ -149,8 +152,9 @@ review folder defaults to `granskning` for Swedish, `review` otherwise), and any
   where it does not); `status --outline` gives words and paragraphs per section, captions left out,
   which matched an eval run's own count (171 against 169 words); `status` on a folder without a
   `.qmd` points to section A.
+- **Verified in use (from 2026-11-25):** the skill writing a live compendium, section by section.
 - **Not yet verified:** a second eval run after the changes, a Typst compendium, a compendium in
-  English, macOS, and the skill writing a section of a live compendium.
+  English, and macOS.
 
 ## Invented material
 
@@ -252,6 +256,10 @@ skills/compendium-companion/
 - Phrase lists for languages other than Swedish and English.
 - The figure library (the README's roadmap): when it exists, its label checks (crossings, sizes, the
   logical checks in `reference/figures.md`) can run in the figure pass.
+- Vector colours by kind (noted 2026-11-25): a teacher's hard colour code for vectors (the first
+  one: forces red, vectors with a length unit green, unit vectors blue) should hold in the figure
+  pass too. The design note is in whiteboard-walkthrough's `DESIGN.md`, "Open questions"; both
+  skills should read one setting.
 - Reading course-quiz's review sheets directly, instead of a pasted or named list.
 - A review page, if a teacher wants to comment point by point outside the chat.
 - A second run of the evals after the changes they led to, and a run without the skill for

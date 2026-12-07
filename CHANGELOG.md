@@ -4,6 +4,23 @@ Changes to the repository as a whole: structure, installers, shared code and doc
 keeps its own changelog in its folder, e.g.
 [skills/course-quiz/CHANGELOG.md](skills/course-quiz/CHANGELOG.md).
 
+## 2026-12-07
+
+A review before the repository goes public.
+- Checked: every file in every commit, for personal data, local paths, Canvas ids, YouTube ids,
+  secrets and course codes, and for word runs shared with real course material and the private
+  files (transcripts, quizzes, worked examples, compendia, feedback logs, preferences). One
+  example sentence was too close to a real exam description and was rewritten (course-quiz
+  1.0.1).
+- `README.md`: a "Made with AI" section; what a skill is and whom these were built for; the
+  skills' status (all four are in use) and versions; a link to pytranscribe's repository, now
+  public.
+- Each built skill's `README.md` points to the AI disclosure and gives its current status; the
+  `DESIGN.md` files record the live use.
+- `LICENSE`: the MIT licence. The code font in whiteboard-walkthrough keeps its GUST Font
+  License. `README.md`, `CLAUDE.md` and `docs/toolkit-design.md` list it among the root files.
+- The missing release tag `course-quiz-v1.0.0` is added, on the commit that released it.
+
 ## 2026-11-24
 
 - New skill: compendium-companion 0.1.0 (sources → a Quarto compendium written section by section,

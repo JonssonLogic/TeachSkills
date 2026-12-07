@@ -6,11 +6,12 @@ figures redrawn, and the teacher's spoken explanations written out, every sectio
 same moment in the video. When the example was also programmed in a notebook, in its own video,
 a second PDF, the **board-to-code companion**, shows how each line on the board becomes a line
 of code. The PDFs look like LaTeX documents. For mechanics, vector mathematics and strength of
-materials. One of the [TeachSkills](../../README.md) skills.
+materials. One of the [TeachSkills](../../README.md) skills, written with AI
+([how](../../README.md#made-with-ai)).
 
-**Status:** 0.1.0 ([CHANGELOG.md](CHANGELOG.md)). The method was worked out by hand on real
-recordings, and the script and the invented example are tested; the skill itself has not yet
-made a walkthrough for a live course.
+**Status:** 0.2.0 ([CHANGELOG.md](CHANGELOG.md)). The method was worked out by hand on real
+recordings, and the script and the invented example are tested. In use since November 2026,
+writing the walkthroughs and companions for a live course.
 
 ## What it does
 

@@ -68,8 +68,8 @@ canvas:
     show_correct_answers: false
     show_points_awarded: true
   instructions: |
-    <p>Det här är den skarpa delen av examinationen. För godkänt krävs minst
-    <strong>75 %</strong> rätt (30 av 40). Ett godkänt resultat ger tillträde till den muntliga delen.</p>
+    <p>Den här tentan är inte en övning: resultatet räknas. Godkänt är <strong>75 %</strong>
+    rätt (30 av 40) och ger tillträde till den muntliga delen.</p>
     <p>Tentan har 40 frågor och ett försök. Den är öppen 13.00–16.05.</p>
 ---
 ```

@@ -20,6 +20,10 @@ session of its own. The script, the shared module and the invented example are t
 evals were run once with the skill and their findings built in (see Verification); the skill has
 not yet made a walkthrough for a live course.
 
+**Status (2026-12-07):** in use since November 2026, writing the walkthroughs and companions for
+a live course. What that use taught is in the developer's private feedback log; some of it is
+already in "Open questions" below.
+
 ## Scope
 
 | Subject | What is on the board | Figures | Companion |
@@ -172,8 +176,9 @@ modelling remarks. **Feedback categories** for the log: `structure`, `prose`, `n
   "from now on" comment into the preferences before asking what it meant). Each run also listed
   what in the skill cost it a detour; what was built in from those lists is in the change history.
   Not run without the skill: the expectations name the skill's own checks.
-- **Not yet verified**: a walkthrough made by the skill for a live course (Step 1 with real
-  photos especially), a Jupyter notebook in `check` and in Step 3, and macOS.
+- **Verified in use (2026-11 to 2026-12)**: walkthroughs and companions made by the skill for a
+  live course, from real board photos.
+- **Not yet verified**: a Jupyter notebook in `check` and in Step 3, and macOS.
 
 ## Invented material
 
@@ -285,6 +290,129 @@ shared/
   example; planned before the next version. A `check` warning when `font-paths` is not the folder
   `look` would choose now: not planned, since `render` already warns when the code font is
   missing.
+- **Vector colours by kind** (noted 2026-11-25, to implement). A teacher can make a colour code
+  for vectors a hard rule for a course, to hold in every figure even where the board or the
+  source picture used other colours. The first such rule: forces red (applied forces, reactions,
+  weights and resultant forces alike), vectors with a length unit green (lever arms, position
+  vectors, vectors between points), unit vectors blue, each label in its arrow's colour. It is a
+  teacher's convention, so it belongs in the personal layer, for example
+  `vector_colors: {force: red, length: green, unit: blue}` (unset: today's recipes). What
+  implementing it touches:
+  - `reference/figures.md` conflicts with the rule in three recipes: a direction check draws the
+    resultant in blue; directions from the unit circle draw the unit vectors black
+    (`sk.unit_vectors` hardcodes black and has no colour argument); a moment point is a green
+    `sk.rotation` arc. Under the rule the resultant is red, a unit vector is drawn with
+    `sk.force(..., color=sk.BLUE, lw=1.4)` and a label of the same colour, and other arrow-like
+    marks (the rotation arc) are black, so that the three colours keep one meaning each. A vector
+    sum's result is told apart by a thicker line, not by its own colour.
+  - The template `examples/vagglyft_figures.py`: named colours next to `RED` (for instance
+    `LENGTH = sk.GREEN`, `UNIT = sk.BLUE`) and a `unit_vector()` helper, both following the
+    setting; its `$M_C$` label in `sk.GREEN` would change.
+  - MechanicsKit's own colours mean something else (its `BLUE` is for resultants and
+    displacements, `GREEN` for internal forces and rotations), so the setting overrides the
+    library's meaning, not only the recipes.
+  - A possible check in the template's `_save`: an arrow whose label names a unit vector
+    (`e`), a length vector (`r`) or a force (`F`, `R`, `W`, `T`, `S`) but whose colour is not
+    that kind's.
+  - Marks that are not vectors (a dashed outline of what is cut free, a circled body number,
+    curves in a diagram) are outside the rule.
+  - compendium-companion's figure pass draws vectors too and should read the same setting.
+- **Canvas pages beside the PDF** (noted 2026-11-25, to implement). A teacher can want each
+  walkthrough and companion on Canvas as a page, which reads more easily there than a PDF in
+  Canvas's viewer, while the PDF stays for sharing outside Canvas. This revises the "Output
+  format" decision: the PDF stays the source and what the teacher approves, and the page is
+  generated from the same `.qmd` after the go-ahead. The reasons given against pages have
+  answers: lowercase blackboard bold renders with a Unicode trick (below), a board line and its
+  code stand under each other instead of side by side and still read well, and the pages sit
+  outside the modules, linked from the schedule page, so no module grows.
+  - **A setting, asked once** (the teacher, 2026-11-25): `publish_as: pdf` or `page` in the
+    settings block, with a line in the template. Without it, ask at the first walkthrough, in
+    Step 0 next to the notation question, since the answer changes what Step 5 may write and
+    what Step 6 checks, and write the answer into the preferences with the teacher's OK. Left
+    unanswered: link the PDF, as today, and do not ask again.
+  - **`publish` in page mode**, after the go-ahead: copy the PDF into `files/` (as now), write
+    the page into the Canvas root under the PDF's link-safe name, copy its figures into
+    `graphics/<document>/`, and link the page (`../<page>.qmd`) in the schedule cell where the
+    PDF link would go (`put_link`; `check_schedule_page` already accepts it). With order files
+    the page is listed at the end of `_modules.yml`, so it syncs outside any module; a course
+    still on `NN_` prefixes needs a prefix on the page instead, or the sync skips it without a
+    word. The page says it is generated and is written again after every change to the source.
+    Step 8 and `reference/canvas.md` then describe both modes.
+  - **The conversion**, each rule found on a page that came out wrong:
+    - a raw Typst `#video(...)` block becomes an italic link (`*Video: [01:05](url)*`); any
+      other raw Typst stops the conversion, since Canvas cannot show it;
+    - every YouTube link gets `{.inline_disabled}`, or Canvas replaces it with a video box and a
+      play button;
+    - `layout=` divs are unwrapped, since Canvas has no CSS that puts the cells side by side. An
+      image in a cell gets the cell's width: an SVG as a percentage, a screenshot in pixels
+      (about 1.5 times its share of a page some 860 px wide, never wider than the PNG itself).
+      Every image gets `max-width: 100%; height: auto`;
+    - a callout with `title="..."` becomes a plain callout whose first line is a `##` heading:
+      CQS styles only callouts without extra attributes;
+    - mathematics for Canvas's MathJax 2.7: a lowercase `\mathbb{r}` becomes
+      `{\smash{\rlap{𝕣}}\vphantom{b}\mkern8mu}` (the Unicode double-struck letter at a letter's
+      width); display math gets `\displaystyle`; `°` and `·` inside `\text{}` move out into the
+      math (`{}^{\circ}`, `\cdot`), since the formula images draw them in a fallback font; other
+      non-ASCII in a formula gets a warning;
+    - the front matter: title, language, cross-reference prefixes, `number-sections: true` with
+      `shift-heading-level-by: 1` (the sections sit under the page's title and keep the PDF's
+      numbers), `canvas: {type: page, published: true}`. The first line is the subtitle and a
+      link to the PDF, its text in the course language ("Ladda ner som PDF");
+    - tables get the teacher's table look from the preferences (CQS's `.cqs-table` wrapper with
+      header colours, and `.striped .bordered .sm`).
+  - **Image names.** CQS uploads every image of a course into one Canvas folder, by file name,
+    and overwrites, so two different `fbd.svg` would replace each other without a word. The
+    prefix (`<document>_<name>`) keeps the skill's own figures apart. A check over the whole
+    course belongs in `cqs check`, not here.
+  - **Step 6 looks at the page too.** Most faults showed only there (unstyled callouts,
+    oversized screenshots, a degree sign in a formula image). A faithful preview needs CQS's own
+    render: the prototype calls CQS's internal page renderer and screenshots the result with a
+    headless browser, which breaks when CQS changes. Better as a preview command in CQS, to
+    propose there, than as a script that reaches into it.
+  - **The hand-over** says to sync the page together with, or before, the schedule page: a
+    one-file sync of the schedule page alone makes CQS create an empty, unpublished placeholder
+    for every linked page that is not yet on Canvas.
+  - **Code to bring.** A prototype script, written for one course while this was worked out, is
+    kept outside the repository. Its conversion moves in two parts: the CQS-generic part
+    (figures with unique names, a page outside the modules, the MathJax fixes, the YouTube
+    class, the table wrapper) into `shared/cqs_pages.py`, with checks in
+    `shared/test_cqs_pages.py`; what knows the walkthrough's own markup (`#video`, layout cells,
+    callout titles, the front matter) into `walkthrough.py`. Checks: both invented examples
+    converted in a throwaway `cqs init` course, and `cqs check` clean on the result. The
+    prototype's two other parts stay out: a course-wide check of upload names (it copies how CQS
+    uploads, which only CQS knows) and turning a hand-written page into a PDF (not a
+    walkthrough's job).
+- **Systems of equations in Typst** (noted 2026-12-04, to implement). Pandoc (3.6.3, in Quarto
+  1.7.32) writes `\begin{cases}` for Typst as a bare `{` in front of the rows, joined by line
+  breaks, instead of Typst's `cases(...)`. Typst draws a small brace that does not stretch over the
+  rows, and when two systems share a display (a system, `\Rightarrow`, its solution) their rows
+  interleave. On a Canvas page the same LaTeX is right (MathJax), so the fault shows only in the
+  PDF. `aligned` is right in both: an `&` before each `=`, and `&\quad\Rightarrow\quad` between a
+  system and its solution, so that both columns line up. What implementing it touches:
+  - `reference/typst.md`: a row in "Techniques and pitfalls" with this rewrite.
+  - `reference/walkthrough.md`, next to the rule on display equations that belong together: a
+    system of equations is written with `aligned`.
+  - `walkthrough.py check`: a warning for `\begin{cases}` in `check_math`, naming the rewrite.
+  - Other environments may convert as badly (`array`, `gathered`, `alignat`): try each once in a
+    test document, and give the ones that fail the same warning.
+  - The checks: a planted `\begin{cases}` in a scratch copy of an example gives the warning.
+- **Units after a number in math** (noted 2026-12-04, to implement). `nbsp` and the matching
+  `check` warning look only at prose: `prose_parts` removes inline math and code before the unit
+  pattern runs, and the pattern needs a digit right before the space. A number in math with its
+  unit in the prose, as in `$\text{9,81}$ m/s²` (the form the decimal-comma rule asks for) or
+  `$2 \cdot 10^3$ N`, keeps an ordinary space, in prose and in table cells alike, so the PDF can
+  break the line between them. The same holds the other way round, a number in prose and its unit
+  in math (`9,81 $\text{m/s}^2$`). `check` stays silent on all of them, so the fault shows only as
+  a broken line in the PDF. What implementing it touches:
+  - `nbsp_line`: also make the space non-breaking after an inline-math span that ends in a
+    number (a digit, a `\text{...}` holding a number, a power such as `10^3`) when a unit follows,
+    and between a number and an inline-math span that holds only a unit.
+  - `check_line`: the "run nbsp" warning tests the same patterns on the line with its math in
+    place, not on the prose alone.
+  - `reference/typst.md`, the row "Units breaking from numbers": `nbsp` covers numbers in math
+    too.
+  - The checks: a scratch copy of an example with one line of each kind, in prose and in a table
+    cell: `check` warns, `nbsp` fixes them, and `check` is then silent.
 
 ## Change history
 

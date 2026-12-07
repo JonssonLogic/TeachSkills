@@ -2,10 +2,10 @@
 
 Turns lecture transcripts and course compendia into Canvas quizzes: practice quizzes, exams,
 practice exams and re-exams, as New Quizzes `.qmd` files for CanvasQuartoSync. One of the
-[TeachSkills](../../README.md) skills.
+[TeachSkills](../../README.md) skills, written with AI ([how](../../README.md#made-with-ai)).
 
-**Status:** 1.0.0 ([CHANGELOG.md](CHANGELOG.md)). Tested in trial runs; not yet used for a live
-course.
+**Status:** 1.0.1 ([CHANGELOG.md](CHANGELOG.md)). Tested in trial runs, and in use since
+October 2026: it has made the practice quizzes, a practice exam and the exam for a live course.
 
 ## What it does
 

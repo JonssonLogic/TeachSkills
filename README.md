@@ -4,6 +4,26 @@ Claude Code skills that take repetitive admin work out of university teaching. T
 replace the teacher's judgment, but to move the teacher's time from producing material to
 reviewing it.
 
+A skill is a folder of instructions, reference files and scripts that
+[Claude Code](https://claude.com/claude-code) loads when a request matches it. These were built
+for one engineering teacher's courses: Canvas run through CanvasQuartoSync, lectures recorded and
+transcribed, Swedish as the course language. Their core rules are meant for any teacher; your own
+conventions go in a private preferences file (see [Your private files](#your-private-files)).
+
+## Made with AI
+
+This repository is written with AI. Claude, Anthropic's AI model, wrote the skills, the scripts,
+the documentation and the invented examples, working in Claude Code. The author, a university
+teacher, directs the work: they decide what each skill should do, review and test what Claude
+writes, use the skills in their own courses, and give the feedback that becomes the skills'
+rules (principle 9 below). Most commits end with a `Co-Authored-By: Claude` line, and
+[CLAUDE.md](CLAUDE.md) holds the instructions Claude follows when it works on the repository.
+
+The skills are AI tools themselves: with them, Claude drafts quiz questions, video titles and
+descriptions, walkthroughs and compendium text. Nothing reaches students before the teacher has
+reviewed it, and no skill syncs anything to Canvas (principles 1 and 2 below). Check your
+institution's rules on telling students about material drafted with AI.
+
 ## Skills
 
 Each skill lives in its own folder under [skills/](skills/), with its own README, changelog and
@@ -12,12 +32,12 @@ principles, the toolkit's design docs and shared code.
 
 | Skill | What it does | Status |
 |---|---|---|
-| [course-quiz](skills/course-quiz/) | Turns lecture transcripts and course compendia into Canvas quizzes: practice quizzes, exams, practice exams and re-exams. The teacher reviews each lecture's key points once and composes every quiz from them; the skill writes the questions, with distractors that are real misconceptions, and validates them. | 1.0.0: tested in trial runs, not yet used for a live course |
-| [lecture-videos](skills/lecture-videos/) | Publishes recorded lectures: suggests each video's title, description and chapters from its transcript, uploads the recordings as unlisted videos into the course's YouTube playlist, and adds the video and slide links to the module's Canvas page. | 0.1.0: tested offline, not yet run against a real channel |
-| [whiteboard-walkthrough](skills/whiteboard-walkthrough/) | Turns a worked example solved on the whiteboard during a recording into a PDF walkthrough that follows the board step by step: typeset mathematics, redrawn figures, the teacher's spoken explanations, and a video link at every section. When the example was also programmed in a notebook, a companion PDF maps the board to the code line by line. The PDFs look like LaTeX; the skill links them on the course's schedule page. | 0.2.0: tested on an invented example and in four evals, not yet used for a live course |
+| [course-quiz](skills/course-quiz/) | Turns lecture transcripts and course compendia into Canvas quizzes: practice quizzes, exams, practice exams and re-exams. The teacher reviews each lecture's key points once and composes every quiz from them; the skill writes the questions, with distractors that are real misconceptions, and validates them. | 1.0.1: in use for a live course since October 2026 |
+| [lecture-videos](skills/lecture-videos/) | Publishes recorded lectures: suggests each video's title, description and chapters from its transcript, uploads the recordings as unlisted videos into the course's YouTube playlist, and adds the video and slide links to the module's Canvas page. | 0.1.1: in use for a live course since November 2026 |
+| [whiteboard-walkthrough](skills/whiteboard-walkthrough/) | Turns a worked example solved on the whiteboard during a recording into a PDF walkthrough that follows the board step by step: typeset mathematics, redrawn figures, the teacher's spoken explanations, and a video link at every section. When the example was also programmed in a notebook, a companion PDF maps the board to the code line by line. The PDFs look like LaTeX; the skill links them on the course's schedule page. | 0.2.0: in use for a live course since November 2026 |
+| [compendium-companion](skills/compendium-companion/) | Helps write and develop the teacher's own course compendia in Quarto, one section at a time with the teacher approving each: a research overview of the sources, chapter skeletons, drafts that cite the sentence carrying each claim, terms kept to a glossary, corrections from course-quiz's list, the figure pass with the author's own figures, and a final typesetting pass. Working files beside the compendium let any session take over. | 0.1.0: in use for a live compendium since November 2026 |
 | [assignment-writer](skills/assignment-writer/) | Project descriptions and other assignments. | planned |
 | [course-development](skills/course-development/) | The teacher's improvement ideas together with the students' course evaluation, turned into concrete changes for the next run. | planned |
-| [compendium-companion](skills/compendium-companion/) | Helps write and develop the teacher's own course compendia in Quarto, one section at a time with the teacher approving each: a research overview of the sources, chapter skeletons, drafts that cite the sentence carrying each claim, terms kept to a glossary, corrections from course-quiz's list, the figure pass with the author's own figures, and a final typesetting pass. Working files beside the compendium let any session take over. | 0.1.0: tested on an invented example, in five evals and read-only on a real compendium, not yet used to write a live one |
 
 ## Installing
 
@@ -91,7 +111,7 @@ Canvas: you review the files and run `cqs sync` yourself.
 | Tool | What it does | Where it lives |
 |---|---|---|
 | **CanvasQuartoSync** (`cqs`) | Course content written locally as Quarto `.qmd` / `.json` files and synced to Canvas. Offline checker `cqs check`. Ships its own `canvas-content` skill into a course folder via `cqs init` / `cqs kit update`. | [its own repository](https://github.com/JonssonLogic/CanvasQuartoSync) |
-| **pytranscribe** | Transcribes recorded lectures (Swedish with KB-Whisper, English with Whisper) into timestamped Markdown, fully offline. Ships its own skill. | its own repository |
+| **pytranscribe** | Transcribes recorded lectures (Swedish with KB-Whisper, English with Whisper) into timestamped Markdown, fully offline. Ships its own skill. | [its own repository](https://github.com/JonssonLogic/PyTranscribe) |
 | **TeachSkills** | The teaching skills. | this repository |
 
 Together they form a pipeline:
@@ -174,7 +194,7 @@ to start from. The quiz format already supports images, through CanvasQuartoSync
 
 ```
 TeachSkills/
-├── README.md  CLAUDE.md  CHANGELOG.md
+├── README.md  CLAUDE.md  CHANGELOG.md  LICENSE
 ├── install.ps1  install.sh      install or update the skills; write local-config.json
 ├── docs/                        the design of the toolkit as a whole
 ├── shared/                      code several skills use (copied in at install): cqs_pages.py
@@ -200,4 +220,6 @@ Developing the skills: see [CLAUDE.md](CLAUDE.md).
 
 ## Licence
 
-No licence has been chosen yet, so all rights are reserved for now.
+MIT: see [LICENSE](LICENSE). One exception: the code font in
+[skills/whiteboard-walkthrough/fonts/](skills/whiteboard-walkthrough/fonts/), Latin Modern Mono,
+keeps its own licence, the GUST Font License, which is in that folder.

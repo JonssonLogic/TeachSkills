@@ -33,9 +33,9 @@ versioned, installed, or moved to a repository of its own as one unit:
 | `evals/` | trial requests and expectations | no |
 
 The repository root holds only what all skills share: `README.md`, this file, `CHANGELOG.md`
-(the repository's own changes: structure, installers, shared code, docs), the installers,
-`docs/` (the toolkit as a whole) and `shared/` (code several skills use, copied into skills by
-the installers; see `shared/README.md`). Don't put one skill's material at the root.
+(the repository's own changes: structure, installers, shared code, docs), `LICENSE` (MIT), the
+installers, `docs/` (the toolkit as a whole) and `shared/` (code several skills use, copied
+into skills by the installers; see `shared/README.md`). Don't put one skill's material at the root.
 
 ## The developer's private files
 

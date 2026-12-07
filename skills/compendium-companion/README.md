@@ -4,12 +4,12 @@ Helps a teacher write and develop their own course compendium in Quarto, **one s
 time, with the teacher approving every section**. The skill reads the sources in full, drafts,
 checks that each claim says what its source says, keeps the terms, cross-references and figures
 consistent, and keeps the project's working files current, so that any session can take over
-where the last one stopped. One of the [TeachSkills](../../README.md) skills.
+where the last one stopped. One of the [TeachSkills](../../README.md) skills, written with AI
+([how](../../README.md#made-with-ai)).
 
 **Status:** 0.1.0 ([CHANGELOG.md](CHANGELOG.md)). The method was worked out while writing a
 compendium with a teacher during 2026; the script and the invented example are tested, and five
-evals passed 39 of their 40 expectations. The skill itself has not yet written a section of a live
-compendium.
+evals passed 39 of their 40 expectations. In use since November 2026, writing a live compendium.
 
 ## What it does
 

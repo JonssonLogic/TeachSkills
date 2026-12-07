@@ -37,7 +37,7 @@ GitHub
 │   ├── skills/assignment-writer/        project descriptions and other assignments (planned)
 │   ├── skills/course-development/       the teacher's ideas + course evaluations (planned)
 │   ├── shared/                          code several skills use (cqs_pages.py: CQS files and schedule pages)
-│   └── docs/  install.ps1  install.sh  CHANGELOG.md   what all skills share
+│   └── docs/  install.ps1  install.sh  CHANGELOG.md  LICENSE   what all skills share
 └── <figure library>        software (later)    Python package: building blocks + colour schemes, plus its skill
 ```
 

@@ -12,6 +12,10 @@ writing and checking.
 trial runs on real course material is done (below). The skill has not yet produced a quiz for a
 live course.
 
+**Status (2026-12-07):** version 1.0.1. In use since October 2026: the skill has made the practice
+quizzes, a practice exam and the exam for a live course. What that use taught is in the
+developer's private feedback log, waiting for the next improvement pass.
+
 ## How it was calibrated
 
 The standards were derived from a teacher's real quizzes in two engineering courses: an

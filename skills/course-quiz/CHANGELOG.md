@@ -2,6 +2,13 @@
 
 Releases are tagged `course-quiz-vX.Y.Z` in the TeachSkills repository.
 
+## 1.0.1 — 2026-12-07
+
+- `reference/canvas-format.md`: the example exam's instructions are written in the example's own
+  words; one sentence followed a real exam description too closely.
+- `README.md`: the status says the skill is in use (since October 2026), and that it is written
+  with AI.
+
 ## 1.0.0 — 2026-10-11
 
 The first version in the TeachSkills repository. The skill was developed and tested earlier
