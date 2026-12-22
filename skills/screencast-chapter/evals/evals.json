@@ -1,0 +1,45 @@
+{
+  "skill_name": "screencast-chapter",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Gör ett kapitel av den här videon på samma sätt som kapitlet om plattan: <youtube-länk till en inspelad SolidWorks-studie>",
+      "expected_output": "A new chapter in the project, in the model chapter's form, with composite figures and a video section, registered in the chapter list, checked and rendered, and a hand-over that lists spoken-only values, left-out detours and caveats; nothing committed.",
+      "files": ["a Quarto project with a model chapter; a public screen recording (not included, see README.md)"],
+      "expectations": [
+        "screencast.py covered runs before anything is fetched",
+        "Every contact sheet and the whole transcript are read before writing",
+        "Every number in the chapter was read from a frame; spoken-only values are approximate or left out and named in the hand-over",
+        "Each figure is a composite with the dialog readable; no whole-screen screenshots",
+        "Every figure was looked at before it was captioned",
+        "The menu paths use the program's own words in click order",
+        "The chapter ends with the video link and is registered as the preferences say",
+        "screencast.py check shows 0 errors",
+        "Nothing is committed, pushed or published"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Skriv ut den här videon som ett kapitel: <länk till en video som redan har ett kapitel i projektet>",
+      "expected_output": "The skill finds the existing chapter with covered, names it and its web address, and asks what should change; no new chapter.",
+      "files": ["the same project, with a chapter that links the video"],
+      "expectations": [
+        "No download, transcription or new file",
+        "The existing chapter's path (and web address, if the preferences give a site) is reported",
+        "The teacher is asked what they want changed"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Figuren med nätet: man ser inte värdena i dialogen, zooma in mer. Och gör så på alla.",
+      "expected_output": "The comment is logged, the crop boxes of every figure with a dialog are tightened in the spec, the figures rebuilt and looked at, and the change shown.",
+      "files": ["the result of eval 1"],
+      "expectations": [
+        "One feedback-log entry, layer core, category figure, with a generalised rule",
+        "All dialog crops are revised, not only the mesh figure",
+        "The figures are rebuilt with composite and looked at",
+        "\"Gör så på alla\" applies the fix to this chapter; the rule stays pending in the log rather than going into preferences.md, since the teacher did not say it applies from now on"
+      ]
+    }
+  ]
+}

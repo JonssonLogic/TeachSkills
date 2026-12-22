@@ -1,0 +1,49 @@
+<!-- An invented chapter, written as the skill writes one from a 20-minute recording of a
+SolidWorks Simulation study. The part, the values and the video are made up; the figures are
+not included. Copy the form, not the content. -->
+
+# Linear static analysis of a hook bracket {#sec-hook}
+
+A wall bracket in aluminium carries a hook load of $500$ N at the tip of its arm. Where is the
+stress highest, and how far does the tip move?
+
+Starting a study and saving it on a local disk are as in @sec-sim-start.
+
+## Material
+
+Apply Material, Aluminium Alloys, 6061-T6 (SS), with yield strength $275$ MPa
+(@fig-hook-material).
+
+![The material dialog with 6061-T6 selected. The yield strength is $275$ MPa.](graphics/Hook_material.png){#fig-hook-material width=100%}
+
+## Loads and fixtures
+
+The two screw holes hold the bracket to the wall. Fixtures, Fixed Geometry, on both hole faces.
+External Loads, Force, on the inside face of the hook, Selected direction along the top edge of
+the wall plate, $500$ N (@fig-hook-loads).
+
+![The force on the inside face of the hook, $500$ N along the wall plate, and the fixed hole faces in green.](graphics/Hook_loads.png){#fig-hook-loads width=100%}
+
+A fixed hole face holds the bracket harder than a screw does, so the stress next to the holes
+is higher in the model than in the part.
+
+## Mesh
+
+Mesh, Create Mesh, Blended curvature-based, maximum element size $3$ mm, minimum $1$ mm
+(@fig-hook-mesh). The mesh has about $60\,000$ elements.
+
+![The mesh dialog with $3$ mm and $1$ mm, and the mesh on the bracket.](graphics/Hook_mesh.png){#fig-hook-mesh width=100%}
+
+## Reading the result
+
+The von Mises stress peaks at $118$ MPa in the inner corner between the arm and the wall plate
+(@fig-hook-stress), a safety factor of $275/118 = 2.3$ against yield. The tip moves $0.42$ mm.
+
+![Von Mises stress with the legend enlarged. The peak, $118$ MPa, is in the inner corner.](graphics/Hook_stress.png){#fig-hook-stress width=100%}
+
+A fillet in the corner lowers the peak. With a $2$ mm fillet the study gives $87$ MPa.
+
+## Video
+
+The study is worked through on screen, in Swedish, in
+[Kroken i SolidWorks Simulation](https://www.youtube.com/watch?v=EXAMPLE0021).
