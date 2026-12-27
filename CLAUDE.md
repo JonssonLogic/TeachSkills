@@ -89,7 +89,9 @@ When the teacher asks for "förbättra skillen utifrån feedbackloggen" here in 
    - `core`: propose changes to the skill's folder: rule text in `reference/`, an **invented**
      example in `examples/`, a check in `scripts/`. Generalise the lesson; never carry over the
      quote or the real question.
-3. Show the proposal as a short list, and apply what the teacher accepts.
+3. Show the proposal as a short list, and apply what the teacher accepts. A rule that comes up
+   while working on a compendium or a course is handled the same way: propose it and wait for a
+   yes before adding it to a skill.
 4. In the private log, mark each entry `adopted` (with `adopted in`) or `rejected` (with
    `reason`).
 5. Run the skill's checks, update its changelog, and put any course-specific notes in the
