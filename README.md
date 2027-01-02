@@ -36,6 +36,7 @@ principles, the toolkit's design docs and shared code.
 | [lecture-videos](skills/lecture-videos/) | Publishes recorded lectures: suggests each video's title, description and chapters from its transcript, uploads the recordings as unlisted videos into the course's YouTube playlist, and adds the video and slide links to the module's Canvas page. | 0.1.1: in use for a live course since November 2026 |
 | [whiteboard-walkthrough](skills/whiteboard-walkthrough/) | Turns a worked example solved on the whiteboard during a recording into a PDF walkthrough that follows the board step by step: typeset mathematics, redrawn figures, the teacher's spoken explanations, and a video link at every section. When the example was also programmed in a notebook, a companion PDF maps the board to the code line by line. The PDFs look like LaTeX; the skill links them on the course's schedule page. | 0.2.0: in use for a live course since November 2026 |
 | [compendium-companion](skills/compendium-companion/) | Helps write and develop the teacher's own course compendia in Quarto, one section at a time with the teacher approving each: a research overview of the sources, chapter skeletons, drafts that cite the sentence carrying each claim, terms kept to a glossary, corrections from course-quiz's list, the figure pass with the author's own figures, and a final typesetting pass. Working files beside the compendium let any session take over. | 0.1.0: in use for a live compendium since November 2026 |
+| [screencast-chapter](skills/screencast-chapter/) | Turns a screen recording of software work (a SolidWorks or FEA study, a CAD model, a slicer setup) into a chapter of the teacher's Quarto book or course: the settings in the program's own words, every number read from the screen rather than the transcript, figures with each dialog cropped and zoomed beside the model, and the video link. Follows the teacher's model chapter and style guide. | 0.1.0: built from three hand-made chapters, December 2026 |
 | [assignment-writer](skills/assignment-writer/) | Project descriptions and other assignments. | planned |
 | [course-development](skills/course-development/) | The teacher's improvement ideas together with the students' course evaluation, turned into concrete changes for the next run. | planned |
 
@@ -209,6 +210,7 @@ TeachSkills/
     ├── lecture-videos/          the same layout
     ├── whiteboard-walkthrough/  the same layout, plus fonts/ (the code font) and shared.txt
     ├── compendium-companion/    the same layout
+    ├── screencast-chapter/      the same layout
     ├── assignment-writer/       planned (README only)
     └── course-development/      planned (README only)
 ```

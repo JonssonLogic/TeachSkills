@@ -4,6 +4,13 @@ Changes to the repository as a whole: structure, installers, shared code and doc
 keeps its own changelog in its folder, e.g.
 [skills/course-quiz/CHANGELOG.md](skills/course-quiz/CHANGELOG.md).
 
+## 2026-12-22
+
+- New skill: screencast-chapter 0.1.0 (a screen recording of software work → a Quarto chapter,
+  with every value read from a frame and composite figures of the cropped dialogs and the zoomed
+  model).
+- `README.md`: the skill's row and the layout. `docs/toolkit-design.md`: where it lives, and why.
+
 ## 2026-12-07
 
 A review before the repository goes public.
